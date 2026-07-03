@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GitanshOS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark">
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-inner">
+    <div class="sidebar-top">
+      <div class="logo"><span class="logo-icon">G</span><span class="logo-text">GitanshOS</span></div>
+      <nav class="nav-list">
+        <a class="nav-item active" data-section="home"><i class="fas fa-house"></i><span>Home</span></a>
+        <a class="nav-item" data-section="tasks"><i class="fas fa-check-circle"></i><span>Tasks</span></a>
+        <a class="nav-item" data-section="whentodo"><i class="fas fa-hourglass-half"></i><span>When To Do</span></a>
+        <a class="nav-item" data-section="routines"><i class="fas fa-arrows-rotate"></i><span>Routines</span></a>
+        <a class="nav-item" data-section="projects"><i class="fas fa-square"></i><span>Projects</span></a>
+        <a class="nav-item" data-section="calendar"><i class="fas fa-calendar"></i><span>Calendar</span></a>
+        <a class="nav-item" data-section="knowledge"><i class="fas fa-brain"></i><span>Knowledge</span></a>
+        <a class="nav-item" data-section="finance"><i class="fas fa-indian-rupee-sign"></i><span>Finance</span></a>
+        <a class="nav-item" data-section="ai"><i class="fas fa-sparkles"></i><span>AI</span></a>
+        <a class="nav-item" data-section="whatsapp"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+        <a class="nav-item" data-section="mindmaps"><i class="fas fa-diagram-project"></i><span>Mind Maps</span></a>
+        <a class="nav-item" data-section="docbrain"><i class="fas fa-book"></i><span>Doc Brain</span></a>
+        </nav>
+    </div>
+    <div class="sidebar-bottom">
+      <button class="sidebar-btn" id="themeToggle"><i class="fas fa-sun"></i><span>Light</span></button>
+      <button class="inbox-btn" id="sidebarInbox" title="Unified Inbox"><i class="fas fa-inbox"></i><span class="inbox-count" id="inboxCount">5</span></button>
+      <div class="user-avatar"><img src="https://ui-avatars.com/api/?name=Gitansh&background=3366ff&color=fff&size=40" alt=""></div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu" id="mobileMenu"><i class="fas fa-bars"></i></button>
+      <h2 class="page-title" id="pageTitle">Home</h2>
+      <div class="life-area-pills" id="areaPills">
+        <button class="pill active" data-area="all">All</button>
+        <button class="pill" data-area="personal">Personal</button>
+        <button class="pill" data-area="health">Health</button>
+        <button class="pill" data-area="learning">Learning</button>
+        <button class="pill" data-area="finance">Finance</button>
+        <button class="pill" data-area="relationships">Relationships</button>
+        <button class="pill" data-area="rainbowz">Rainbowz</button>
+        <button class="pill" data-area="career">Career</button>
+        <button class="pill" data-area="software">Software</button>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="search-trigger" id="searchTrigger"><i class="fas fa-search"></i><span>Search</span><kbd>Ctrl+K</kbd></button>
+      <button class="icon-btn" id="notifBtn"><i class="fas fa-bell"></i></button>
+    </div>
+  </header>
+
+  <div class="content" id="content">
+
+    <!-- ===== HOME — COMMAND CENTER ===== -->
+    <section class="section active" id="section-home">
+      <div class="home-header">
+        <div>
+          <h1 class="greeting" id="greeting">Good Morning, Gitansh</h1>
+          <p class="date-today" id="dateToday"></p>
+        </div>
+        <button class="inbox-trigger" id="inboxTrigger"><i class="fas fa-inbox"></i> Inbox <span class="inbox-badge" id="inboxBadge">5</span></button>
+      </div>
+      <div class="home-grid">
+        <div class="home-col-main">
+          <!-- TODAY'S MISSION -->
+          <div class="card mission-card">
+            <div class="card-h"><span class="badge-label">TODAY'S MISSION</span><span class="mission-progress" id="missionProgress">0/10</span></div>
+            <div class="bar-track"><div class="bar-fill" id="missionBar" style="width:0%"></div></div>
+            <div class="mission-items" id="missionItems">
+              <label class="mi" data-id="m1"><input type="checkbox" class="mc"><span class="cf"></span><span class="mt">Complete IIT Assignment</span><span class="area-tag learning">Learning</span><span class="est">2h</span></label>
+              <label class="mi" data-id="m2"><input type="checkbox" class="mc"><span class="cf"></span><span class="mt">Call 3 Parent Leads</span><span class="area-tag rainbowz">Rainbowz</span><span class="est">45m</span></label>
+              <label class="mi" data-id="m3"><input type="checkbox" class="mc"><span class="cf"></span><span class="mt">Workout 45 Minutes</span><span class="area-tag health">Health</span><span class="est">45m</span></label>
+              <label class="mi" data-id="m4"><input type="checkbox" class="mc"><span class="cf"></span><span class="mt">Review Monthly Expenses</span><span class="area-tag finance">Finance</span><span class="est">30m</span></label>
+              <label class="mi" data-id="m5"><input type="checkbox" class="mc"><span class="cf"></span><span class="mt">Design Purchase Module</span><span class="area-tag software">Software</span><span class="est">1h</span></label>
+              <label class="mi" data-id="m6"><input type="checkbox" class="mc"><span class="cf"></span><span class="mt">Fix Website Hosting</span><span class="area-tag rainbowz">Rainbowz</span><span class="est">30m</span></label>
+              <label class="mi" data-id="m7"><input type="checkbox" class="mc"><span class="cf"></span><span class="mt">Study DSA Trees</span><span class="area-tag learning">Learning</span><span class="est">1.5h</span></label>
+              <label class="mi" data-id="m8"><input type="checkbox" class="mc"><span class="cf"></span><span class="mt">Read Chapter 5</span><span class="area-tag learning">Learning</span><span class="est">45m</span></label>
+              <label class="mi" data-id="m9"><input type="checkbox" class="mc"><span class="cf"></span><span class="mt">Draft Project Proposal</span><span class="area-tag rainbowz">Rainbowz</span><span class="est">1h</span></label>
+              <label class="mi" data-id="m10"><input type="checkbox" class="mc"><span class="cf"></span><span class="mt">Write Daily Journal</span><span class="area-tag personal">Personal</span><span class="est">15m</span></label>
+            </div>
+          </div>
+          <!-- SMART DASHBOARD -->
+          <div class="card">
+            <div class="card-h"><span class="badge-label accent">SMART DASHBOARD</span><span class="badge-sub">Today</span></div>
+            <div class="sd-grid" id="smartDashboard">
+              <div class="sd-item" id="sdNextEvent"><i class="fas fa-clock"></i><span class="sd-lbl">Next Event</span><span class="sd-val">Gym Workout — 5PM</span></div>
+              <div class="sd-item" id="sdFocusBlock"><i class="fas fa-bullseye"></i><span class="sd-lbl">Focus Block</span><span class="sd-val">10AM-12PM Deep Work</span></div>
+              <div class="sd-item urgent" id="sdDeadline"><i class="fas fa-exclamation-circle"></i><span class="sd-lbl">Deadline</span><span class="sd-val">IIT Assignment (Today)</span></div>
+              <div class="sd-item" id="sdBirthday"><i class="fas fa-cake-candles"></i><span class="sd-lbl">Birthday</span><span class="sd-val">Mom — Jun 20</span></div>
+              <div class="sd-item" id="sdReview"><i class="fas fa-calendar-check"></i><span class="sd-lbl">Review</span><span class="sd-val">Weekly — Sun</span></div>
+              <div class="sd-item warn" id="sdPayment"><i class="fas fa-indian-rupee-sign"></i><span class="sd-lbl">Payment</span><span class="sd-val">Rent ₹25K — Jun 15</span></div>
+            </div>
+          </div>
+          <!-- UPCOMING DEADLINES -->
+          <div class="card">
+            <div class="card-h"><span class="badge-label">UPCOMING DEADLINES</span></div>
+            <div class="deadline-list">
+              <div class="dl-item urgent"><span class="dl-when">Today</span><span class="dl-text">IIT Assignment Submission</span><span class="area-tag learning">Learning</span></div>
+              <div class="dl-item warn"><span class="dl-when">Tomorrow</span><span class="dl-text">Parent Follow-Up Call</span><span class="area-tag rainbowz">Rainbowz</span></div>
+              <div class="dl-item"><span class="dl-when">Fri</span><span class="dl-text">Inventory DB Schema Review</span><span class="area-tag software">Software</span></div>
+              <div class="dl-item"><span class="dl-when">Next Week</span><span class="dl-text">Quarterly Goal Review</span><span class="area-tag personal">Personal</span></div>
+            </div>
+          </div>
+          <!-- ENERGY SNAPSHOT -->
+          <div class="card">
+            <div class="card-h"><span class="badge-label">ENERGY & MOOD</span><span class="badge-sub">Today</span></div>
+            <div class="energy-grid">
+              <div class="eg-item"><span>Sleep</span><div class="eg-bar"><div class="eg-fill" style="width:72%"></div></div><span>7.2h</span></div>
+              <div class="eg-item"><span>Energy</span><div class="eg-bar"><div class="eg-fill" style="width:65%"></div></div><span>6.5</span></div>
+              <div class="eg-item"><span>Mood</span><div class="eg-bar"><div class="eg-fill" style="width:80%"></div></div><span>8</span></div>
+              <div class="eg-item"><span>Focus</span><div class="eg-bar"><div class="eg-fill" style="width:70%"></div></div><span>7</span></div>
+              <div class="eg-item"><span>Stress</span><div class="eg-bar"><div class="eg-fill stress" style="width:40%"></div></div><span>4</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="home-col-side">
+          <!-- CURRENT FOCUS -->
+          <div class="card focus-card">
+            <span class="badge-label">CURRENT FOCUS</span>
+            <p class="focus-task" id="focusTask">Finish DSA Assignment</p>
+            <div class="focus-actions">
+              <button class="btn-p" id="homeFocusBtn"><i class="fas fa-play"></i> Focus</button>
+              <button class="btn-ghost" id="homeDoneBtn" title="Complete"><i class="fas fa-check"></i></button>
+              <button class="btn-ghost" id="homeNextBtn" title="Next"><i class="fas fa-forward"></i></button>
+            </div>
+          </div>
+          <!-- BLOCKED ITEMS -->
+          <div class="card">
+            <div class="card-h"><span class="badge-label warn">BLOCKED ITEMS</span></div>
+            <div class="blocked-list">
+              <div class="bl-item high"><i class="fas fa-circle"></i><div><strong>Website Hosting Config</strong><span>Awaiting provider · 3 days</span></div><span class="area-tag rainbowz">Rainbowz</span></div>
+              <div class="bl-item med"><i class="fas fa-circle"></i><div><strong>Parent Follow-Up</strong><span>Awaiting response · 2 days</span></div><span class="area-tag relationships">Relationships</span></div>
+              <div class="bl-item low"><i class="fas fa-circle"></i><div><strong>Vendor Quote</strong><span>Awaiting pricing · 5 days</span></div><span class="area-tag software">Software</span></div>
+            </div>
+          </div>
+          <!-- MONEY SNAPSHOT -->
+          <div class="card">
+            <div class="card-h"><span class="badge-label">MONEY SNAPSHOT</span></div>
+            <div class="money-mini">
+              <div class="mm-row"><span>Bank</span><span>₹3,45,000</span></div>
+              <div class="mm-row"><span>Cash</span><span>₹12,500</span></div>
+              <div class="mm-row"><span>UPI</span><span>₹4,200</span></div>
+              <div class="mm-row total"><span>Available</span><span>₹3,61,700</span></div>
+            </div>
+          </div>
+          <!-- AI RECOMMENDATIONS -->
+          <div class="card ai-rec">
+            <div class="card-h"><span class="badge-label accent">AI RECOMMENDATIONS</span></div>
+            <div class="ai-rec-list">
+              <div class="ai-rec-item urg"><i class="fas fa-exclamation-circle"></i> 4 overdue tasks need attention</div>
+              <div class="ai-rec-item warn"><i class="fas fa-clock"></i> Rainbowz stalled 12 days</div>
+              <div class="ai-rec-item info"><i class="fas fa-chart-line"></i> Food spending +38% this month</div>
+              <div class="ai-rec-item"><i class="fas fa-heart"></i> Health score declined 6% this week</div>
+            </div>
+          </div>
+          <!-- REVIEW QUICK LINKS -->
+          <div class="review-links">
+            <button class="review-link" id="dailyReviewBtn"><i class="fas fa-clock"></i> Daily Review</button>
+            <button class="review-link" id="weeklyReviewBtn"><i class="fas fa-calendar-week"></i> Weekly Review</button>
+            <button class="review-link" id="timeCmdBtn"><i class="fas fa-timeline"></i> Time Command</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TASKS ===== -->
+    <section class="section" id="section-tasks">
+      <div class="section-h">
+        <h1>Tasks</h1>
+        <div class="section-h-right">
+          <button class="btn-p-sm" id="addTaskBtn"><i class="fas fa-plus"></i> Task</button>
+          <button class="btn-ghost-sm" id="matrixToggle"><i class="fas fa-th"></i> Matrix</button>
+        </div>
+      </div>
+      <div class="matrix-view hidden" id="matrixView">
+        <div class="matrix-grid">
+          <div class="mx urgent-important"><span class="mx-lbl">Urgent + Important</span><div class="mx-items"><div class="mx-item"><span>Fix Website Hosting</span><span class="area-tag rainbowz">Rainbowz</span></div><div class="mx-item"><span>Complete IIT Assignment</span><span class="area-tag learning">Learning</span></div></div></div>
+          <div class="mx important"><span class="mx-lbl">Important</span><div class="mx-items"><div class="mx-item"><span>Study DSA Trees</span><span class="area-tag learning">Learning</span></div><div class="mx-item"><span>Design Purchase Module</span><span class="area-tag software">Software</span></div><div class="mx-item"><span>Call Parent Leads</span><span class="area-tag rainbowz">Rainbowz</span></div></div></div>
+          <div class="mx urgent"><span class="mx-lbl">Urgent</span><div class="mx-items"><div class="mx-item"><span>Review Expenses</span><span class="area-tag finance">Finance</span></div><div class="mx-item"><span>Pay Internet Bill</span><span class="area-tag personal">Personal</span></div></div></div>
+          <div class="mx low"><span class="mx-lbl">Low Priority</span><div class="mx-items"><div class="mx-item"><span>Draft Proposal</span><span class="area-tag rainbowz">Rainbowz</span></div><div class="mx-item"><span>Read Chapter 5</span><span class="area-tag learning">Learning</span></div><div class="mx-item"><span>Follow Vendor</span><span class="area-tag software">Software</span></div></div></div>
+        </div>
+      </div>
+      <div class="task-tabs"><button class="task-tab active" data-view="inbox">Inbox</button><button class="task-tab" data-view="today">Today</button><button class="task-tab" data-view="week">Week</button><button class="task-tab" data-view="waiting">Waiting</button>        <button class="task-tab" data-view="checklists">Checklists</button><button class="task-tab" data-view="done">Done</button></div>
+      <div class="task-board" id="taskBoard">
+        <div class="task-view active" data-view="inbox"><div class="task-list" id="inboxTaskList"></div></div>
+        <div class="task-view" data-view="today"><div class="task-list" id="todayTaskList"></div></div>
+        <div class="task-view" data-view="week"><div class="task-list" id="weekTaskList"></div></div>
+        <div class="task-view" data-view="waiting"><div class="task-list" id="waitTaskList"></div></div>
+        <div class="task-view" data-view="done"><div class="task-list" id="doneTaskList"><div class="empty"><i class="fas fa-check-circle"></i><p>Complete tasks appear here</p></div></div></div>
+        <div class="task-view" data-view="checklists">
+          <div class="cl-header">
+            <button class="btn-p-sm" id="clAddBtn"><i class="fas fa-plus"></i> New Checklist</button>
+          </div>
+          <div class="cl-form hidden" id="clForm">
+            <div class="cl-form-inner">
+              <div class="cl-fh"><span id="clFormTitle">New Checklist</span><button class="cl-fclose" id="clFClose"><i class="fas fa-xmark"></i></button></div>
+              <div class="cl-fields">
+                <div class="cl-fg"><label>Checklist Name</label><input type="text" id="clName" placeholder="e.g. Packing for trip"></div>
+                <div class="cl-fg"><label>Life Area</label><select id="clArea"><option>Personal</option><option>Health</option><option>Learning</option><option>Finance</option><option>Relationships</option><option>Rainbowz</option><option>Career</option><option>Software</option></select></div>
+              </div>
+              <div class="cl-fa"><button class="btn-p" id="clSaveBtn"><i class="fas fa-floppy-disk"></i> Save</button><button class="btn-ghost-sm" id="clCancelBtn">Cancel</button></div>
+            </div>
+          </div>
+          <div class="cl-list" id="clList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHEN TO DO ===== -->
+    <section class="section" id="section-whentodo">
+      <div class="section-h">
+        <h1>When To Do</h1>
+        <div class="section-h-right">
+          <button class="btn-p-sm" id="wtdAddBtn"><i class="fas fa-plus"></i> New Task</button>
+          <button class="btn-ghost-sm" id="wtdAiBtn"><i class="fas fa-sparkles"></i> AI Review</button>
+        </div>
+      </div>
+
+      <!-- ADD/EDIT FORM -->
+      <div class="wtd-form hidden" id="wtdForm">
+        <div class="wtd-form-inner">
+          <div class="wtd-fh"><span id="wtdFormTitle">New Task</span><button class="wtd-fclose" id="wtdFClose"><i class="fas fa-xmark"></i></button></div>
+          <div class="wtd-fields">
+            <div class="wtd-fg"><label>Task Name</label><input type="text" id="wtdName" placeholder="e.g. Buy Laptop"></div>
+            <div class="wtd-fg"><label>Life Area</label><select id="wtdArea"><option>Personal</option><option>Health</option><option>Learning</option><option>Finance</option><option>Relationships</option><option>Rainbowz</option><option>Career</option><option>Software</option></select></div>
+            <div class="wtd-fg"><label>Related Project</label><input type="text" id="wtdProject" placeholder="Optional project name"></div>
+            <div class="wtd-fg wtd-fg-sm"><label>Importance (1-10)</label><input type="number" id="wtdImportance" min="1" max="10" value="5"></div>
+            <div class="wtd-fg wtd-fg-sm"><label>Urgency (1-10)</label><input type="number" id="wtdUrgency" min="1" max="10" value="5"></div>
+            <div class="wtd-fg wtd-fg-sm"><label>Est. Cost (₹)</label><input type="number" id="wtdCost" min="0" value="0"></div>
+            <div class="wtd-fg wtd-fg-sm"><label>Est. Time</label><input type="text" id="wtdTime" placeholder="e.g. 2h, 3 days"></div>
+            <div class="wtd-fg wtd-fg-sm"><label>Energy Required</label><select id="wtdEnergy"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+            <div class="wtd-fg wtd-full"><label>Dependencies</label><textarea id="wtdDeps" rows="2" placeholder="What must happen before this task?"></textarea></div>
+            <div class="wtd-fg wtd-fg-sm"><label>Earliest Start</label><input type="date" id="wtdEarliest"></div>
+            <div class="wtd-fg wtd-fg-sm"><label>Ideal Start</label><input type="date" id="wtdIdeal"></div>
+            <div class="wtd-fg wtd-fg-sm"><label>Deadline</label><input type="date" id="wtdDeadline"></div>
+            <div class="wtd-fg wtd-fg-sm"><label>Status</label><select id="wtdStatus">
+              <option value="notyet">Not Yet Time</option><option value="ready">Ready</option><option value="scheduled">Scheduled</option><option value="progress">In Progress</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option>
+            </select></div>
+            <div class="wtd-fg wtd-full"><label>Reason To Delay</label><textarea id="wtdReason" rows="2" placeholder="Why delay this task?"></textarea></div>
+
+            <!-- TRIGGER -->
+            <div class="wtd-fg wtd-full"><label class="wtd-trigger-lbl">Trigger Condition</label></div>
+            <div class="wtd-fg wtd-fg-sm"><label>Trigger Type</label><select id="wtdTriggerType">
+              <option>Time Based</option><option>Money Based</option><option>Project Based</option><option>Skill Based</option><option>Health Based</option><option>Opportunity Based</option>
+            </select></div>
+            <div class="wtd-fg wtd-trigger-val"><label>Trigger Value</label><input type="text" id="wtdTriggerVal" placeholder="e.g. Savings ≥ ₹1,00,000"></div>
+            <div class="wtd-fg wtd-trigger-cur"><label>Current Status</label><input type="text" id="wtdTriggerCur" placeholder="e.g. Current savings: ₹62,000"></div>
+          </div>
+          <div class="wtd-fa"><button class="btn-p" id="wtdSaveBtn"><i class="fas fa-floppy-disk"></i> Save</button><button class="btn-ghost-sm" id="wtdCancelBtn">Cancel</button></div>
+        </div>
+      </div>
+
+      <!-- AI RECOMMENDATION PANEL -->
+      <div class="wtd-ai hidden" id="wtdAiPanel">
+        <div class="wtd-ai-inner">
+          <div class="wtd-ai-h"><span><i class="fas fa-sparkles" style="color:var(--a)"></i> AI Recommendations</span><button class="wtd-fclose" id="wtdAiClose"><i class="fas fa-xmark"></i></button></div>
+          <div class="wtd-ai-body" id="wtdAiBody"></div>
+        </div>
+      </div>
+
+      <!-- FILTERS -->
+      <div class="wtd-filters">
+        <button class="wtd-filter active" data-wf="all">All</button>
+        <button class="wtd-filter" data-wf="notyet">Not Yet Time</button>
+        <button class="wtd-filter" data-wf="ready">Ready</button>
+        <button class="wtd-filter" data-wf="scheduled">Scheduled</button>
+        <button class="wtd-filter" data-wf="progress">In Progress</button>
+        <button class="wtd-filter" data-wf="done">Completed</button>
+        <button class="wtd-filter" data-wf="cancelled">Cancelled</button>
+        <select class="wtd-sort" id="wtdSort"><option value="alpha">Sort: A-Z</option><option value="imp">Sort: Importance</option><option value="urg">Sort: Urgency</option><option value="status">Sort: Status</option></select>
+      </div>
+
+      <!-- TASK LIST -->
+      <div class="wtd-list" id="wtdList"></div>
+    </section>
+
+    <!-- ===== ROUTINES ===== -->
+    <section class="section" id="section-routines">
+      <div class="section-h">
+        <h1>Routines</h1>
+        <div class="section-h-right">
+          <button class="btn-p-sm" id="rtNewBtn"><i class="fas fa-plus"></i> New Routine</button>
+          <button class="btn-ghost-sm" id="rtAiBtn"><i class="fas fa-sparkles"></i> AI Coach</button>
+        </div>
+      </div>
+
+      <!-- SUB TABS -->
+      <div class="rt-tabs">
+        <button class="rt-tab active" data-rt="dashboard"><i class="fas fa-gauge-high"></i> Dashboard</button>
+        <button class="rt-tab" data-rt="library"><i class="fas fa-book"></i> Library</button>
+        <button class="rt-tab" data-rt="templates"><i class="fas fa-copy"></i> Templates</button>
+        <button class="rt-tab" data-rt="timeblocks"><i class="fas fa-clock"></i> Time Blocks</button>
+        <button class="rt-tab" data-rt="analytics"><i class="fas fa-chart-line"></i> Analytics</button>
+      </div>
+
+      <!-- AI PANEL -->
+      <div class="rt-ai-panel hidden" id="rtAiPanel">
+        <div class="rt-ai-inner">
+          <div class="rt-ai-h"><span><i class="fas fa-sparkles" style="color:var(--a)"></i> AI Routine Coach</span><button class="rt-ai-close" id="rtAiClose"><i class="fas fa-xmark"></i></button></div>
+          <div class="rt-ai-body" id="rtAiBody"></div>
+        </div>
+      </div>
+
+      <!-- ===== DASHBOARD ===== -->
+      <div class="rt-view active" data-rt="dashboard">
+        <div class="rt-dash-grid">
+          <div class="rt-dash-main">
+            <div class="card">
+              <div class="card-h"><span class="badge-label accent">TODAY'S ROUTINES</span><span class="rt-dash-progress" id="rtDashProgress">0%</span></div>
+              <div class="bar-track"><div class="bar-fill" id="rtDashBar" style="width:0%"></div></div>
+              <div class="rt-dash-list" id="rtDashList"></div>
+            </div>
+            <div class="card">
+              <div class="card-h"><span class="badge-label">UPCOMING BLOCKS</span></div>
+              <div class="rt-upcoming" id="rtUpcoming"></div>
+            </div>
+            <div class="card" id="rtCurrentBlockCard">
+              <div class="card-h"><span class="badge-label warn">CURRENT BLOCK</span></div>
+              <div class="rt-current-block" id="rtCurrentBlock"><span style="color:var(--t3)">No active block</span></div>
+            </div>
+          </div>
+          <div class="rt-dash-side">
+            <div class="card">
+              <div class="card-h"><span class="badge-label">STREAKS</span></div>
+              <div class="rt-streaks" id="rtStreaks"></div>
+            </div>
+            <div class="card">
+              <div class="card-h"><span class="badge-label warn">MISSED</span></div>
+              <div class="rt-missed" id="rtMissed"></div>
+            </div>
+            <div class="card">
+              <div class="card-h"><span class="badge-label">CONSISTENCY</span></div>
+              <div class="rt-consistency" id="rtConsistency"></div>
+            </div>
+            <div class="card">
+              <div class="card-h"><span class="badge-label accent">AI SUGGESTIONS</span></div>
+              <div class="rt-ai-suggestions" id="rtAiSuggestions"></div>
+            </div>
+            <div class="card">
+              <div class="card-h"><span class="badge-label warn">EMERGENCY MODE</span></div>
+              <div class="rt-emergency" id="rtEmergency"><p style="font-size:12px;color:var(--t2)">Click to generate minimum viable day when overloaded.</p><button class="btn-p-sm" id="rtEmergencyBtn" style="margin-top:8px"><i class="fas fa-life-ring"></i> Generate MVP Day</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== LIBRARY ===== -->
+      <div class="rt-view" data-rt="library">
+        <div class="rt-lib-header">
+          <div class="rt-lib-filters">
+            <button class="rt-lib-filter active" data-rf="all">All</button>
+            <button class="rt-lib-filter" data-rf="daily">Daily</button>
+            <button class="rt-lib-filter" data-rf="weekly">Weekly</button>
+            <button class="rt-lib-filter" data-rf="monthly">Monthly</button>
+            <button class="rt-lib-filter" data-rf="event">Event</button>
+            <button class="rt-lib-filter" data-rf="life">Life Protocol</button>
+          </div>
+          <select class="rt-lib-sort" id="rtLibSort"><option value="name">Sort: Name</option><option value="priority">Sort: Priority</option><option value="duration">Sort: Duration</option><option value="created">Sort: Newest</option></select>
+        </div>
+        <div class="rt-grid" id="rtGrid"></div>
+      </div>
+
+      <!-- ===== TEMPLATES ===== -->
+      <div class="rt-view" data-rt="templates">
+        <div class="rt-tpl-header">
+          <span style="font-size:13px;color:var(--t2)">Clone any template to create a new routine.</span>
+        </div>
+        <div class="rt-grid" id="rtTplGrid"></div>
+      </div>
+
+      <!-- ===== TIME BLOCKS ===== -->
+      <div class="rt-view" data-rt="timeblocks">
+        <div class="rt-tb-header">
+          <span style="font-size:14px;font-weight:600" id="rtTbDate"></span>
+          <div class="rt-tb-nav">
+            <button class="btn-ghost-sm" id="rtTbPrev"><i class="fas fa-chevron-left"></i></button>
+            <button class="btn-p-sm" id="rtTbToday">Today</button>
+            <button class="btn-ghost-sm" id="rtTbNext"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+        <div class="rt-tb-grid" id="rtTbGrid"></div>
+      </div>
+
+      <!-- ===== ANALYTICS ===== -->
+      <div class="rt-view" data-rt="analytics">
+        <div class="rt-analytics-grid">
+          <div class="card rt-analytics-card">
+            <div class="card-h"><span class="badge-label">COMPLETION RATE</span></div>
+            <div class="rt-analytics-big" id="rtACompletion">0%</div>
+          </div>
+          <div class="card rt-analytics-card">
+            <div class="card-h"><span class="badge-label">CONSISTENCY SCORE</span></div>
+            <div class="rt-analytics-big" id="rtAConsistency">0%</div>
+          </div>
+          <div class="card rt-analytics-card">
+            <div class="card-h"><span class="badge-label">LONGEST STREAK</span></div>
+            <div class="rt-analytics-big" id="rtAStreak">0 days</div>
+          </div>
+          <div class="card rt-analytics-card">
+            <div class="card-h"><span class="badge-label">HOURS INVESTED</span></div>
+            <div class="rt-analytics-big" id="rtAHours">0h</div>
+          </div>
+          <div class="card rt-analytics-card">
+            <div class="card-h"><span class="badge-label">MISSED</span></div>
+            <div class="rt-analytics-big" id="rtAMissed">0</div>
+          </div>
+          <div class="card rt-analytics-card">
+            <div class="card-h"><span class="badge-label">WEEKLY TREND</span></div>
+            <div class="rt-analytics-small" id="rtATrend">Not enough data</div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-h"><span class="badge-label">CATEGORY BREAKDOWN</span></div>
+          <div class="rt-category-breakdown" id="rtACategory"></div>
+        </div>
+      </div>
+
+      <!-- ROUTINE EDITOR OVERLAY -->
+      <div class="inbox-overlay hidden" id="rtEditor">
+        <div class="inbox-modal" style="max-width:560px">
+          <div class="inbox-h"><span id="rtEditorTitle">New Routine</span><button class="inbox-close" id="rtEditorClose"><i class="fas fa-xmark"></i></button></div>
+          <div class="rt-editor-body">
+            <div class="rt-editor-fields">
+              <div class="rt-ef"><label>Routine Name</label><input type="text" id="rtEName" placeholder="e.g. Morning Routine"></div>
+              <div class="rt-ef"><label>Category</label><select id="rtECat"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="event">Event-Based</option><option value="life">Life Protocol</option></select></div>
+              <div class="rt-ef"><label>Life Area</label><select id="rtEArea"><option>Personal</option><option>Health</option><option>Learning</option><option>Finance</option><option>Relationships</option><option>Rainbowz</option><option>Career</option><option>Software</option></select></div>
+              <div class="rt-ef"><label>Priority (1-10)</label><input type="number" id="rtEPriority" min="1" max="10" value="5"></div>
+              <div class="rt-ef"><label>Est. Duration</label><input type="text" id="rtEDuration" placeholder="e.g. 1h, 45m"></div>
+              <div class="rt-ef"><label>Energy Required</label><select id="rtEEnergy"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+              <div class="rt-ef"><label>Start Time</label><input type="time" id="rtEStart"></div>
+              <div class="rt-ef"><label>End Time</label><input type="time" id="rtEEnd"></div>
+              <div class="rt-ef"><label>Frequency</label><select id="rtEFreq"><option value="daily">Daily</option><option value="weekdays">Weekdays</option><option value="weekends">Weekends</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="custom">Custom</option></select></div>
+              <div class="rt-ef"><label>Tags</label><input type="text" id="rtETags" placeholder="comma-separated"></div>
+              <div class="rt-ef rt-ef-wide"><label>Description</label><textarea id="rtEDesc" rows="2" placeholder="Describe this routine..."></textarea></div>
+              <div class="rt-ef rt-ef-wide"><label>Dependencies</label><textarea id="rtEDeps" rows="2" placeholder="What must happen before?"></textarea></div>
+            </div>
+            <div class="rt-editor-blocks">
+              <div class="rt-eb-h"><span>Activity Blocks</span><button class="btn-ghost-sm" id="rtAddBlock"><i class="fas fa-plus"></i> Add Block</button></div>
+              <div class="rt-eb-list" id="rtEBList"></div>
+            </div>
+            <div class="rt-editor-actions">
+              <button class="btn-p" id="rtESave"><i class="fas fa-floppy-disk"></i> Save</button>
+              <button class="btn-ghost-sm" id="rtECancel">Cancel</button>
+              <button class="btn-ghost-sm danger" id="rtEDelete"><i class="fas fa-trash"></i> Delete</button>
+              <label class="rt-toggle"><input type="checkbox" id="rtEActive"><span class="rt-toggle-slider"></span><span>Active</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section class="section" id="section-projects">
+      <div class="section-h"><h1>Projects</h1></div>
+      <div class="project-grid">
+        <div class="project-card expanded" data-p="iit">
+          <div class="pc-h"><div class="pc-icon" style="background:#f59e0b"><i class="fas fa-graduation-cap"></i></div><div><h3>IIT Semester 1</h3><span class="area-tag learning">Learning</span></div></div>
+          <div class="pc-goal">Goal: Complete first semester with 8.5+ CGPA</div>
+          <div class="pc-progress"><div class="pc-bar"><div class="pc-fill" style="width:60%"></div></div><span>60%</span></div>
+          <div class="pc-milestone"><span class="ms-badge-L">Current Milestone</span><span>Algorithms — In Progress</span></div>
+          <div class="pc-next"><span class="na-badge">Next Action</span><span>Study DSA Trees & Graphs</span></div>
+          <div class="pc-blocked"><span class="bl-badge">Blocked</span><span>None</span></div>
+          <div class="pc-activity"><span class="act-badge">Recent Activity</span><span class="act-item">Completed DSA module</span><span class="act-item">Submitted assignment</span></div>
+          <div class="pc-related"><span class="rel-badge">Related</span><div><span class="rel-chip note">DSA Notes</span><span class="rel-chip decision">Study Decision</span><span class="rel-chip expense">Course Fee</span></div></div>
+          <div class="pc-detail"><div class="ms-list">
+            <div class="msi"><span class="ms-dot" style="background:#34c759"></span><span>DSA</span><span class="ms-s done">Done</span></div>
+            <div class="msi"><span class="ms-dot" style="background:#ff9500"></span><span>Algorithms</span><span class="ms-s prog">In Progress</span></div>
+            <div class="msi"><span class="ms-dot"></span><span>System Design</span><span class="ms-s pend">Pending</span></div>
+            <div class="msi"><span class="ms-dot"></span><span>Final Exam Prep</span><span class="ms-s pend">Pending</span></div>
+          </div></div>
+        </div>
+        <div class="project-card" data-p="rainbowz">
+          <div class="pc-h"><div class="pc-icon" style="background:#3366ff"><i class="fas fa-palette"></i></div><div><h3>Rainbowz Expansion</h3><span class="area-tag rainbowz">Rainbowz</span></div></div>
+          <div class="pc-goal">Goal: Scale to 20+ clients and ₹5L/month revenue</div>
+          <div class="pc-progress"><div class="pc-bar"><div class="pc-fill" style="width:68%"></div></div><span>68%</span></div>
+          <div class="pc-milestone"><span class="ms-badge-L">Current Milestone</span><span>Website Redesign — Blocked</span></div>
+          <div class="pc-next"><span class="na-badge">Next Action</span><span>Call parent leads — pitch services</span></div>
+          <div class="pc-blocked"><span class="bl-badge">Blocked</span><span class="red">Website hosting config</span></div>
+          <div class="pc-activity"><span class="act-badge">Recent Activity</span><span class="act-item">Completed brand identity</span><span class="act-item">Met 2 parent leads</span></div>
+          <div class="pc-related"><span class="rel-badge">Related</span><div><span class="rel-chip note">Marketing Funnel Note</span><span class="rel-chip decision">Expansion Decision</span><span class="rel-chip expense">Design Tools</span></div></div>
+          <div class="pc-detail"><div class="ms-list">
+            <div class="msi"><span class="ms-dot" style="background:#34c759"></span><span>Brand Identity</span><span class="ms-s done">Done</span></div>
+            <div class="msi"><span class="ms-dot" style="background:#ff3b30"></span><span>Website Redesign</span><span class="ms-s prog">Blocked</span></div>
+            <div class="msi"><span class="ms-dot"></span><span>Client Funnel</span><span class="ms-s pend">Pending</span></div>
+          </div></div>
+        </div>
+        <div class="project-card" data-p="inv">
+          <div class="pc-h"><div class="pc-icon" style="background:#10b981"><i class="fas fa-warehouse"></i></div><div><h3>Inventory Software</h3><span class="area-tag software">Software</span></div></div>
+          <div class="pc-goal">Goal: Build MVP for inventory management by Mar 2026</div>
+          <div class="pc-progress"><div class="pc-bar"><div class="pc-fill" style="width:35%"></div></div><span>35%</span></div>
+          <div class="pc-milestone"><span class="ms-badge-L">Current Milestone</span><span>Database Schema — In Progress</span></div>
+          <div class="pc-next"><span class="na-badge">Next Action</span><span>Design purchase module schema</span></div>
+          <div class="pc-blocked"><span class="bl-badge">Blocked</span><span class="amber">Awaiting vendor pricing</span></div>
+          <div class="pc-activity"><span class="act-badge">Recent Activity</span><span class="act-item">Requirements finalized</span><span class="act-item">Tech stack decided</span></div>
+          <div class="pc-related"><span class="rel-badge">Related</span><div><span class="rel-chip note">DB Schema Notes</span><span class="rel-chip decision">Tech Stack Decision</span></div></div>
+          <div class="pc-detail"><div class="ms-list">
+            <div class="msi"><span class="ms-dot" style="background:#ff9500"></span><span>Database Schema</span><span class="ms-s prog">In Progress</span></div>
+            <div class="msi"><span class="ms-dot"></span><span>API Development</span><span class="ms-s pend">Pending</span></div>
+          </div></div>
+        </div>
+        <div class="project-card" data-p="health">
+          <div class="pc-h"><div class="pc-icon" style="background:#af52de"><i class="fas fa-heart"></i></div><div><h3>Health Optimization</h3><span class="area-tag health">Health</span></div></div>
+          <div class="pc-goal">Goal: Achieve consistent 8+ energy, 7h sleep, 5x/week gym</div>
+          <div class="pc-progress"><div class="pc-bar"><div class="pc-fill" style="width:45%"></div></div><span>45%</span></div>
+          <div class="pc-milestone"><span class="ms-badge-L">Current Milestone</span><span>Exercise 5x/week — On Track</span></div>
+          <div class="pc-next"><span class="na-badge">Next Action</span><span>45 min gym — upper body</span></div>
+          <div class="pc-blocked"><span class="bl-badge">Blocked</span><span>None</span></div>
+          <div class="pc-activity"><span class="act-badge">Recent Activity</span><span class="act-item">12 day exercise streak</span><span class="act-item">Sleep avg improved to 7.2h</span></div>
+          <div class="pc-related"><span class="rel-badge">Related</span><div><span class="rel-chip note">Health Tracking Note</span><span class="rel-chip expense">Gym Membership</span></div></div>
+          <div class="pc-detail"><div class="ms-list">
+            <div class="msi"><span class="ms-dot" style="background:#34c759"></span><span>Exercise 5x/week</span><span class="ms-s done">On Track</span></div>
+            <div class="msi"><span class="ms-dot" style="background:#ff9500"></span><span>Sleep 7+ hrs</span><span class="ms-s prog">75%</span></div>
+            <div class="msi"><span class="ms-dot"></span><span>Meditation Daily</span><span class="ms-s pend">Missed</span></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CALENDAR — TIME OPERATING SYSTEM ===== -->
+    <section class="section" id="section-calendar">
+      <div class="section-h">
+        <h1>Calendar</h1>
+        <div class="section-h-right">
+          <button class="btn-p-sm cal-quick-btn" data-action="event"><i class="fas fa-plus"></i> Event</button>
+          <button class="btn-p-sm cal-quick-btn" data-action="task"><i class="fas fa-check-circle"></i> Task</button>
+          <button class="btn-p-sm cal-quick-btn" data-action="reminder"><i class="fas fa-bell"></i> Reminder</button>
+          <button class="btn-ghost-sm" id="calSearchToggle"><i class="fas fa-search"></i> Search</button>
+          <button class="btn-p-sm" id="calTodayBtn"><i class="fas fa-calendar-day"></i> Today</button>
+        </div>
+      </div>
+
+      <!-- VIEW SWITCHER -->
+      <div class="cal-view-tabs" id="calViewTabs">
+        <button class="cal-view-tab active" data-view="today">Today</button>
+        <button class="cal-view-tab" data-view="week">Week</button>
+        <button class="cal-view-tab" data-view="month">Month</button>
+        <button class="cal-view-tab" data-view="quarter">Quarter</button>
+        <button class="cal-view-tab" data-view="third">1/3 Year</button>
+        <button class="cal-view-tab" data-view="year">Year</button>
+        <button class="cal-view-tab" data-view="timeline">Timeline</button>
+      </div>
+
+      <!-- TODAY VIEW -->
+      <div class="cal-view active" data-view="today">
+        <div class="cal-today-header">
+          <div>
+            <span class="cal-today-date" id="calTodayDate"></span>
+            <span class="cal-today-time" id="calTodayTime"></span>
+          </div>
+          <div class="cal-today-meta">
+            <span class="cal-energy-badge" id="calEnergyBadge">Energy: 6.5</span>
+            <span class="cal-focus-badge" id="calFocusBadge">Focus Block: 10AM-12PM</span>
+          </div>
+        </div>
+        <div class="cal-today-grid">
+          <div class="cal-today-main">
+            <div class="cal-block">
+              <div class="cal-block-h"><span class="badge-label">TODAY'S SCHEDULE</span></div>
+              <div class="cal-schedule" id="calSchedule"></div>
+            </div>
+            <div class="cal-block">
+              <div class="cal-block-h"><span class="badge-label accent">FOCUS BLOCKS</span></div>
+              <div class="cal-schedule" id="calFocusBlocks"></div>
+            </div>
+            <div class="cal-block">
+              <div class="cal-block-h"><span class="badge-label">UPCOMING EVENTS</span></div>
+              <div class="cal-upcoming" id="calUpcoming"></div>
+            </div>
+          </div>
+          <div class="cal-today-side">
+            <div class="cal-block">
+              <div class="cal-block-h"><span class="badge-label warn">DEADLINES</span></div>
+              <div class="cal-deadlines" id="calDeadlines"></div>
+            </div>
+            <div class="cal-block">
+              <div class="cal-block-h"><span class="badge-label">REVIEWS DUE</span></div>
+              <div class="cal-list" id="calReviewsDue"></div>
+            </div>
+            <div class="cal-block">
+              <div class="cal-block-h"><span class="badge-label">PAYMENTS DUE</span></div>
+              <div class="cal-list" id="calPaymentsDue"></div>
+            </div>
+            <div class="cal-block">
+              <div class="cal-block-h"><span class="badge-label">TODAY'S MISSION</span></div>
+              <div class="cal-mission" id="calMission"><span class="cal-mission-text">Finish DSA Assignment</span><span class="cal-mission-progress">3/10 done</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEEK VIEW -->
+      <div class="cal-view" data-view="week">
+        <div class="cal-week-header" id="calWeekHeader"></div>
+        <div class="cal-week-grid" id="calWeekGrid"></div>
+        <div class="cal-week-detail">
+          <div class="cal-block">
+            <div class="cal-block-h"><span class="badge-label">WEEKLY TASKS</span></div>
+            <div class="cal-list" id="calWeekTasks"></div>
+          </div>
+          <div class="cal-block">
+            <div class="cal-block-h"><span class="badge-label accent">PROJECT MILESTONES</span></div>
+            <div class="cal-list" id="calWeekMilestones"></div>
+          </div>
+          <div class="cal-block">
+            <div class="cal-block-h"><span class="badge-label warn">OVERDUE</span></div>
+            <div class="cal-list" id="calWeekOverdue"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MONTH VIEW -->
+      <div class="cal-view" data-view="month">
+        <div class="cal-month-header" id="calMonthHeader"></div>
+        <div class="cal-month-grid" id="calMonthGrid"></div>
+        <div class="cal-month-events">
+          <div class="cal-block">
+            <div class="cal-block-h"><span class="badge-label">BIRTHDAYS</span></div>
+            <div class="cal-list" id="calMonthBirthdays"></div>
+          </div>
+          <div class="cal-block">
+            <div class="cal-block-h"><span class="badge-label warn">BILLS & EMIs</span></div>
+            <div class="cal-list" id="calMonthBills"></div>
+          </div>
+          <div class="cal-block">
+            <div class="cal-block-h"><span class="badge-label accent">PROJECT DEADLINES</span></div>
+            <div class="cal-list" id="calMonthDeadlines"></div>
+          </div>
+          <div class="cal-block">
+            <div class="cal-block-h"><span class="badge-label">REVIEWS & EXAMS</span></div>
+            <div class="cal-list" id="calMonthReviews"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUARTER VIEW -->
+      <div class="cal-view" data-view="quarter">
+        <div class="cal-quarter-header" id="calQuarterHeader"></div>
+        <div class="cal-quarter-grid">
+          <div class="cal-qtr-block">
+            <div class="cal-block-h"><span class="badge-label accent">Q2 GOALS</span></div>
+            <div class="cal-list" id="calQ2"></div>
+          </div>
+          <div class="cal-qtr-block">
+            <div class="cal-block-h"><span class="badge-label">Q3 GOALS</span></div>
+            <div class="cal-list" id="calQ3"></div>
+          </div>
+          <div class="cal-qtr-block">
+            <div class="cal-block-h"><span class="badge-label warn">MAJOR DEADLINES</span></div>
+            <div class="cal-list" id="calQuarterDeadlines"></div>
+          </div>
+          <div class="cal-qtr-block">
+            <div class="cal-block-h"><span class="badge-label">FINANCIAL TARGETS</span></div>
+            <div class="cal-list" id="calQuarterFinance"></div>
+          </div>
+          <div class="cal-qtr-block">
+            <div class="cal-block-h"><span class="badge-label">REVIEW DATES</span></div>
+            <div class="cal-list" id="calQuarterReviews"></div>
+          </div>
+          <div class="cal-qtr-block">
+            <div class="cal-block-h"><span class="badge-label">SEMESTER PROGRESS</span></div>
+            <div class="cal-list" id="calQuarterSemester"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1/3 YEAR VIEW -->
+      <div class="cal-view" data-view="third">
+        <div class="cal-third-header" id="calThirdHeader"></div>
+        <div class="cal-third-grid">
+          <div class="cal-third-block">
+            <div class="cal-block-h"><span class="badge-label accent">T1 — JAN–APR</span></div>
+            <div class="cal-list" id="calT1"></div>
+          </div>
+          <div class="cal-third-block">
+            <div class="cal-block-h"><span class="badge-label">T2 — MAY–AUG</span></div>
+            <div class="cal-list" id="calT2"></div>
+          </div>
+          <div class="cal-third-block">
+            <div class="cal-block-h"><span class="badge-label warn">T3 — SEP–DEC</span></div>
+            <div class="cal-list" id="calT3"></div>
+          </div>
+          <div class="cal-third-block">
+            <div class="cal-block-h"><span class="badge-label">MAJOR GOALS</span></div>
+            <div class="cal-list" id="calThirdGoals"></div>
+          </div>
+          <div class="cal-third-block">
+            <div class="cal-block-h"><span class="badge-label warn">DEADLINES</span></div>
+            <div class="cal-list" id="calThirdDeadlines"></div>
+          </div>
+          <div class="cal-third-block">
+            <div class="cal-block-h"><span class="badge-label">PROGRESS</span></div>
+            <div class="cal-third-progress" id="calThirdProgress"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- YEAR VIEW -->
+      <div class="cal-view" data-view="year">
+        <div class="cal-year-header" id="calYearHeader"></div>
+        <div class="cal-year-mosaic">
+          <div class="cal-ym-block">
+            <div class="cal-block-h"><span class="badge-label accent">MAJOR GOALS</span></div>
+            <div class="cal-list" id="calYearGoals"></div>
+          </div>
+          <div class="cal-ym-block">
+            <div class="cal-block-h"><span class="badge-label">BUSINESS MILESTONES</span></div>
+            <div class="cal-list" id="calYearBusiness"></div>
+          </div>
+          <div class="cal-ym-block">
+            <div class="cal-block-h"><span class="badge-label">SEMESTER TIMELINE</span></div>
+            <div class="cal-list" id="calYearSemester"></div>
+          </div>
+          <div class="cal-ym-block">
+            <div class="cal-block-h"><span class="badge-label">LIFE EVENTS</span></div>
+            <div class="cal-list" id="calYearLifeEvents"></div>
+          </div>
+          <div class="cal-ym-block">
+            <div class="cal-block-h"><span class="badge-label warn">TARGET DATES</span></div>
+            <div class="cal-list" id="calYearTargets"></div>
+          </div>
+          <div class="cal-ym-block">
+            <div class="cal-block-h"><span class="badge-label">REVIEWS</span></div>
+            <div class="cal-list" id="calYearReviews"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIFE TIMELINE VIEW -->
+      <div class="cal-view" data-view="timeline">
+        <div class="cal-tl-header" id="calTLHeader"></div>
+        <div class="cal-life-timeline" id="calLifeTimeline"></div>
+      </div>
+
+      <!-- CALENDAR SEARCH -->
+      <div class="cal-search hidden" id="calSearch">
+        <input type="text" class="cal-search-input" id="calSearchInput" placeholder="Search events, deadlines, birthdays...">
+        <div class="cal-search-results" id="calSearchResults"></div>
+      </div>
+    </section>
+
+    <!-- ===== KNOWLEDGE — WIKI + GRAPH + DECISIONS + CRM ===== -->
+    <section class="section" id="section-knowledge">
+      <div class="section-h"><h1>Knowledge</h1></div>
+      <div class="knowledge-grid">
+        <!-- PERSONAL WIKI -->
+        <div class="kn-block wiki">
+          <h2 class="kn-title"><i class="fas fa-book"></i> Personal Wiki</h2>
+          <div class="wiki-tabs">
+            <button class="wiki-tab active" data-w="lessons">Lessons</button>
+            <button class="wiki-tab" data-w="principles">Principles</button>
+            <button class="wiki-tab" data-w="models">Models</button>
+            <button class="wiki-tab" data-w="mistakes">Mistakes</button>
+            <button class="wiki-tab" data-w="gita">Gita</button>
+          </div>
+          <div class="wiki-content active" data-w="lessons">
+            <div class="wiki-entry"><p>Ship early. Perfect is the enemy of done.</p><span class="wiki-area">Life</span></div>
+            <div class="wiki-entry"><p>Consistency > Intensity. 1% daily compounds.</p><span class="wiki-area">Productivity</span></div>
+            <div class="wiki-entry"><p>Protect mornings. Deep work before noon.</p><span class="wiki-area">Productivity</span></div>
+          </div>
+          <div class="wiki-content" data-w="principles">
+            <div class="wiki-entry"><p>First Principles: Break problems to fundamentals.</p><span class="wiki-area">Thinking</span></div>
+            <div class="wiki-entry"><p>Pareto: 20% effort drives 80% results.</p><span class="wiki-area">Strategy</span></div>
+            <div class="wiki-entry"><p>Systems > Goals: Systems make progress inevitable.</p><span class="wiki-area">Productivity</span></div>
+          </div>
+          <div class="wiki-content" data-w="models">
+            <div class="wiki-entry"><p>Inversion: Solve backwards from failure.</p><span class="wiki-area">Thinking</span></div>
+            <div class="wiki-entry"><p>Occam's Razor: Simplest explanation is likely correct.</p><span class="wiki-area">Thinking</span></div>
+            <div class="wiki-entry"><p>Circle of Competence: Stay within what you know.</p><span class="wiki-area">Strategy</span></div>
+          </div>
+          <div class="wiki-content" data-w="mistakes">
+            <div class="wiki-entry"><p>Took too long on first client project. Set time limits now.</p><span class="wiki-area">Business</span></div>
+            <div class="wiki-entry"><p>Didn't track expenses for 2 months. Lost ₹15K visibility.</p><span class="wiki-area">Finance</span></div>
+          </div>
+          <div class="wiki-content" data-w="gita">
+            <div class="wiki-entry"><p>You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions.</p><span class="wiki-area">Chapter 2</span></div>
+            <div class="wiki-entry"><p>When meditation is mastered, the mind is unwavering like the flame of a lamp in a windless place.</p><span class="wiki-area">Chapter 6</span></div>
+          </div>
+        </div>
+        <!-- KNOWLEDGE GRAPH -->
+        <div class="kn-block">
+          <h2 class="kn-title"><i class="fas fa-network-wired"></i> Knowledge Graph</h2>
+          <div class="graph-entries">
+            <div class="graph-entry">
+              <span class="graph-title">Marketing Funnel Note</span>
+              <div class="graph-tags"><span class="rel-chip project">Rainbowz</span><span class="rel-chip decision">Expansion Decision</span><span class="rel-chip task">Call Leads</span></div>
+            </div>
+            <div class="graph-entry">
+              <span class="graph-title">DSA Study Notes</span>
+              <div class="graph-tags"><span class="rel-chip project">IIT Semester 1</span><span class="rel-chip task">Study Trees</span></div>
+            </div>
+            <div class="graph-entry">
+              <span class="graph-title">Health Tracking Log</span>
+              <div class="graph-tags"><span class="rel-chip project">Health Optimization</span><span class="rel-chip expense">Gym</span></div>
+            </div>
+            <div class="graph-entry">
+              <span class="graph-title">Camera Purchase Decision</span>
+              <div class="graph-tags"><span class="rel-chip decision">Camera Decision</span><span class="rel-chip project">Portfolio</span><span class="rel-chip expense">₹80,000</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- DECISION ENGINE (full width) -->
+        <div class="kn-block kn-wide">
+          <h2 class="kn-title"><i class="fas fa-scale-balanced"></i> Decision Intelligence Engine</h2>
+          <div class="de-tabs">
+            <button class="de-tab active" data-de="records">Decisions</button>
+            <button class="de-tab" data-de="scorecard">Scorecard</button>
+            <button class="de-tab" data-de="analytics">Analytics</button>
+          </div>
+          <!-- DECISION RECORDS -->
+          <div class="de-content active" data-de="records">
+            <div class="decision-list">
+              <div class="dec-card reviewed"><div class="dec-h"><span>Buy Domain for 1 Year</span><span class="dec-v reviewed">Reviewed</span></div><div class="dec-meta"><span>11 Jun 2024</span><span>Business</span><span>Rainbowz</span><span>70% confident</span></div><div class="dec-d"><span class="dec-lbl">Reason</span><p>Need cash now — wanted to minimize upfront spend</p></div><div class="dec-d"><span class="dec-lbl">Chosen</span><p>1 Year Domain (₹1,200)</p></div><div class="dec-d"><span class="dec-lbl">Alternatives</span><p>3 Year Domain (₹2,000), 5 Year Domain (₹3,000)</p></div><div class="dec-st"><span>Expected Saving: ₹800</span><span>Risk: Higher renewal</span><span>Review: 11 Jun 2027</span></div><div class="dec-outcome"><span class="olbl">Actual Outcome</span><p>Renewal cost ₹1,800 in 2025 (50% higher). Saved ₹800 upfront but will pay ₹2,400 more over 5 years.</p></div><div class="dec-lesson"><span class="olbl">Lesson</span><p>Cheap short-term options create higher long-term costs.</p></div></div>
+              <div class="dec-card reviewed"><div class="dec-h"><span>Go Freelance vs Full-Time Job</span><span class="dec-v reviewed">Reviewed</span></div><div class="dec-meta"><span>Jan 2024</span><span>Career</span><span>Career</span><span>80% confident</span></div><div class="dec-d"><span class="dec-lbl">Reason</span><p>Freedom, higher income ceiling, own systems</p></div><div class="dec-d"><span class="dec-lbl">Chosen</span><p>Freelance (Web Dev + Consulting)</p></div><div class="dec-d"><span class="dec-lbl">Alternatives</span><p>Full-time job (₹12L/yr), Hybrid (Job + Side)</p></div><div class="dec-st"><span>Expected: ₹2.5L/mo by Dec</span><span>Risk: Medium</span><span>Review: Jan 2026</span></div><div class="dec-outcome"><span class="olbl">Actual Outcome</span><p>Revenue crossed ₹2L/mo in 4 months. Currently at ₹2.15L/mo. Correct decision.</p></div><div class="dec-lesson"><span class="olbl">Lesson</span><p>Don't underestimate future costs — build buffer for slow months.</p></div></div>
+              <div class="dec-card pending"><div class="dec-h"><span>Build GitanshOS as Web App</span><span class="dec-v pending">Awaiting Review</span></div><div class="dec-meta"><span>Mar 2025</span><span>Software</span><span>Software</span><span>90% confident</span></div><div class="dec-d"><span class="dec-lbl">Reason</span><p>Cross-platform reach, fast iteration, no app store friction</p></div><div class="dec-d"><span class="dec-lbl">Chosen</span><p>Web App (HTML + CSS + JS)</p></div><div class="dec-d"><span class="dec-lbl">Alternatives</span><p>Native (Swift + Kotlin), Hybrid (React Native), PWA</p></div><div class="dec-st"><span>Expected: 90% by 3mo</span><span>Risk: Low</span><span>Reward: High</span><span>Review: 15 Dec 2025</span></div></div>
+              <div class="dec-card pending"><div class="dec-h"><span>Buy Sony Camera for Portfolio</span><span class="dec-v pending">Awaiting Review</span></div><div class="dec-meta"><span>May 2025</span><span>Business</span><span>Rainbowz</span><span>75% confident</span></div><div class="dec-d"><span class="dec-lbl">Reason</span><p>Photography service line for Rainbowz clients, portfolio building</p></div><div class="dec-d"><span class="dec-lbl">Chosen</span><p>Buy Sony A6400 (₹80,000)</p></div><div class="dec-d"><span class="dec-lbl">Alternatives</span><p>Invest ₹80,000 at 12% CAGR, Buy used (₹50,000)</p></div><div class="dec-st"><span>Expected: ₹15K/mo photography income</span><span>Risk: Medium</span><span>Review: Nov 2025</span></div></div>
+              <div class="dec-card pending"><div class="dec-h"><span>Hosting Provider Selection</span><span class="dec-v pending">Awaiting Review</span></div><div class="dec-meta"><span>Jun 2025</span><span>Software</span><span>Rainbowz</span><span>65% confident</span></div><div class="dec-d"><span class="dec-lbl">Reason</span><p>Need hosting for Rainbowz website relaunch</p></div><div class="dec-d"><span class="dec-lbl">Chosen</span><p>Provider A (₹6,000/yr)</p></div><div class="dec-d"><span class="dec-lbl">Alternatives</span><p>Provider B (₹9,000/yr, better support), Self-hosted</p></div><div class="dec-st"><span>Risk: Low</span><span>Reward: Medium</span><span>Review: Dec 2025</span></div></div>
+            </div>
+          </div>
+          <!-- SCORECARD -->
+          <div class="de-content" data-de="scorecard">
+            <div class="sc-grid">
+              <div class="sc-item"><span class="sc-lbl">Prediction Accuracy</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div><span class="sc-val">72%</span></div>
+              <div class="sc-item"><span class="sc-lbl">Financial Accuracy</span><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div><span class="sc-val">68%</span></div>
+              <div class="sc-item"><span class="sc-lbl">Time Estimation Accuracy</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span class="sc-val">80%</span></div>
+              <div class="sc-item"><span class="sc-lbl">Risk Assessment Accuracy</span><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div><span class="sc-val">75%</span></div>
+              <div class="sc-item"><span class="sc-lbl">Decision Success Rate</span><div class="bar-track"><div class="bar-fill" style="width:71%"></div></div><span class="sc-val">71%</span></div>
+              <div class="sc-item"><span class="sc-lbl">Overall Decision IQ</span><div class="bar-track"><div class="bar-fill" style="width:73%"></div></div><span class="sc-val">73</span></div>
+            </div>
+            <p style="font-size:12px;color:var(--t2);margin-top:12px">Based on 8 reviewed decisions. Best category: Business (85%). Needs improvement: Finance (55%).</p>
+          </div>
+          <!-- ANALYTICS -->
+          <div class="de-content" data-de="analytics">
+            <div class="da-grid">
+              <div class="da-stat"><span class="da-n">12</span><span>Total Decisions</span></div>
+              <div class="da-stat good"><span class="da-n">7</span><span>Good Decisions</span></div>
+              <div class="da-stat poor"><span class="da-n">3</span><span>Poor Decisions</span></div>
+              <div class="da-stat pending"><span class="da-n">2</span><span>Pending Review</span></div>
+            </div>
+            <div class="da-detail">
+              <div class="da-section"><span class="badge-label">MOST COMMON MISTAKES</span>
+                <div class="da-list"><div class="da-item"><i class="fas fa-exclamation-triangle" style="color:var(--red)"></i> Underestimating future costs (3 decisions)</div><div class="da-item"><i class="fas fa-exclamation-triangle" style="color:var(--amber)"></i> Choosing short-term savings over long-term value (2)</div></div>
+              </div>
+              <div class="da-section" style="margin-top:10px"><span class="badge-label">BEST VS WORST CATEGORIES</span>
+                <div class="da-list"><div class="da-item good"><i class="fas fa-trophy" style="color:var(--green)"></i> Best: Business — 85% success rate</div><div class="da-item poor"><i class="fas fa-circle-exclamation" style="color:var(--red)"></i> Worst: Finance — 55% success rate</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- OPPORTUNITY COST TRACKER -->
+        <div class="kn-block">
+          <h2 class="kn-title"><i class="fas fa-arrow-right-arrow-left"></i> Opportunity Cost Tracker</h2>
+          <div class="oc-card">
+            <div class="oc-h"><span>Buy Sony Camera</span><span class="area-tag rainbowz">Rainbowz</span></div>
+            <div class="oc-r"><span class="oc-lbl">Chosen</span><span>Camera — ₹80,000</span></div>
+            <div class="oc-r rejected"><span class="oc-lbl">Rejected</span><span>Invest at 12% CAGR</span></div>
+            <div class="oc-diff"><span class="oc-lbl">Difference</span><span>₹80,000 not invested</span></div>
+            <div class="oc-fv"><span>5 Year Future Value at 12%: <strong>₹1,41,000</strong></span></div>
+            <div class="oc-cost"><span>Opportunity Cost: <strong>₹61,000</strong></span></div>
+          </div>
+          <div class="oc-card" style="margin-top:8px">
+            <div class="oc-h"><span>Domain — 1 Year vs 3 Year</span><span class="area-tag rainbowz">Rainbowz</span></div>
+            <div class="oc-r"><span class="oc-lbl">Chosen</span><span>1 Year (₹1,200)</span></div>
+            <div class="oc-r rejected"><span class="oc-lbl">Rejected</span><span>3 Year (₹2,000)</span></div>
+            <div class="oc-diff"><span class="oc-lbl">Saved Now</span><span>₹800</span></div>
+            <div class="oc-fv"><span>5 Year Cost: 1yr × 5 = ₹6,000 + renewals vs 3yr × 2 = ₹4,000</span></div>
+            <div class="oc-cost warn"><span>Opportunity Cost: <strong>₹2,000 extra over 5 years</strong></span></div>
+          </div>
+        </div>
+        <!-- FUTURE LIABILITY TRACKER -->
+        <div class="kn-block">
+          <h2 class="kn-title"><i class="fas fa-clock"></i> Future Liability Tracker</h2>
+          <div class="fl-list">
+            <div class="fl-item"><div class="fl-i"><span class="fl-name">Domain Renewal</span><span class="area-tag rainbowz">Rainbowz</span></div><div class="fl-d"><span>Current: ₹1,200/yr</span><span>Next: Jun 2027</span><span>Inflation 6%: ₹1,512/yr</span></div></div>
+            <div class="fl-item"><div class="fl-i"><span class="fl-name">Hosting Renewal</span><span class="area-tag rainbowz">Rainbowz</span></div><div class="fl-d"><span>Current: ₹6,000/yr</span><span>Next: Aug 2026</span><span>Inflation 6%: ₹7,140/yr</span></div></div>
+            <div class="fl-item"><div class="fl-i"><span class="fl-name">Software Subscriptions</span><span class="area-tag software">Software</span></div><div class="fl-d"><span>Current: ₹8,500/mo</span><span>Monthly</span><span>Inflation 6%: ₹9,010/mo in 1yr</span></div></div>
+            <div class="fl-item"><div class="fl-i"><span class="fl-name">IIT College Fees</span><span class="area-tag learning">Learning</span></div><div class="fl-d"><span>Current: ₹1,20,000/yr</span><span>Next: Jul 2025</span><span>Inflation 10%: ₹1,32,000/yr</span></div></div>
+            <div class="fl-item"><div class="fl-i"><span class="fl-name">Camera Equipment Maintenance</span><span class="area-tag rainbowz">Rainbowz</span></div><div class="fl-d"><span>Estimated: ₹5,000/yr</span><span>Starting: Nov 2026</span><span>Inflation 6%: ₹5,300/yr</span></div></div>
+            <div class="fl-item"><div class="fl-i"><span class="fl-name">Health Insurance Premium</span><span class="area-tag health">Health</span></div><div class="fl-d"><span>Current: ₹18,000/yr</span><span>Next: Jan 2026</span><span>Inflation 8%: ₹19,440/yr</span></div></div>
+          </div>
+        </div>
+        <!-- ASSET GROWTH TRACKER + INFLATION ENGINE -->
+        <div class="kn-block">
+          <h2 class="kn-title"><i class="fas fa-chart-line"></i> Asset Growth Tracker</h2>
+          <div class="ag-list">
+            <div class="ag-item"><span class="ag-n">Investments</span><span class="ag-v">₹7,80,000</span><span class="ag-g up">+15%</span><span class="ag-f">₹8,97,000 (1yr)</span></div>
+            <div class="ag-item"><span class="ag-n">Sony Camera</span><span class="ag-v">₹80,000</span><span class="ag-g down">-5%</span><span class="ag-f">₹76,000 (1yr)</span></div>
+            <div class="ag-item"><span class="ag-n">Online Courses</span><span class="ag-v">₹45,000</span><span class="ag-g flat">0%</span><span class="ag-f">₹45,000 (1yr)</span></div>
+            <div class="ag-item"><span class="ag-n">Domains Portfolio</span><span class="ag-v">₹3,600</span><span class="ag-g flat">0%</span><span class="ag-f">₹3,600 (1yr)</span></div>
+            <div class="ag-item"><span class="ag-n">GitanshOS (Digital Asset)</span><span class="ag-v">—</span><span class="ag-g up">+100%</span><span class="ag-f">Equity (ongoing)</span></div>
+          </div>
+          <div class="ag-inflation" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--bl)">
+            <span class="badge-label">INFLATION ENGINE</span>
+            <div class="inf-grid">
+              <div class="inf-item"><span>General</span><span>6%</span><span class="inf-fv">1yr: 1.06×</span><span class="inf-fv">3yr: 1.19×</span><span class="inf-fv">5yr: 1.34×</span></div>
+              <div class="inf-item"><span>Education</span><span>10%</span><span class="inf-fv">1yr: 1.10×</span><span class="inf-fv">3yr: 1.33×</span><span class="inf-fv">5yr: 1.61×</span></div>
+              <div class="inf-item"><span>Healthcare</span><span>8%</span><span class="inf-fv">1yr: 1.08×</span><span class="inf-fv">3yr: 1.26×</span><span class="inf-fv">5yr: 1.47×</span></div>
+              <div class="inf-item"><span>Technology</span><span>-5%</span><span class="inf-fv">1yr: 0.95×</span><span class="inf-fv">3yr: 0.86×</span><span class="inf-fv">5yr: 0.77×</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- LIFE LESSON VAULT -->
+        <div class="kn-block">
+          <h2 class="kn-title"><i class="fas fa-lightbulb"></i> Life Lesson Vault</h2>
+          <div class="ll-list">
+            <div class="ll-item">
+              <p>Cheap short-term options often create higher long-term costs.</p>
+              <div class="ll-meta"><span class="ll-cat">Finance</span><span class="ll-src">Domain Purchase Decision</span><span class="ll-type">Rule</span></div>
+            </div>
+            <div class="ll-item">
+              <p>Opportunity cost is the real cost of every financial decision.</p>
+              <div class="ll-meta"><span class="ll-cat">Finance</span><span class="ll-src">Camera Decision</span><span class="ll-type">Principle</span></div>
+            </div>
+            <div class="ll-item">
+              <p>Don't underestimate future costs — always add 20% buffer.</p>
+              <div class="ll-meta"><span class="ll-cat">Business</span><span class="ll-src">Freelance Decision</span><span class="ll-type">Lesson</span></div>
+            </div>
+            <div class="ll-item">
+              <p>Test assumptions before committing resources at scale.</p>
+              <div class="ll-meta"><span class="ll-cat">Software</span><span class="ll-src">Hosting Decision</span><span class="ll-type">Mental Model</span></div>
+            </div>
+            <div class="ll-item">
+              <p>The best time to make a decision is when you have 70% confidence — waiting for 100% is a decision to wait.</p>
+              <div class="ll-meta"><span class="ll-cat">Life</span><span class="ll-src">Multiple Decisions</span><span class="ll-type">Principle</span></div>
+            </div>
+            <div class="ll-item">
+              <p>Every decision creates a future liability — track it before it tracks you.</p>
+              <div class="ll-meta"><span class="ll-cat">Finance</span><span class="ll-src">Decision Intelligence</span><span class="ll-type">Rule</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- RELATIONSHIP CRM -->
+        <div class="kn-block">
+          <h2 class="kn-title"><i class="fas fa-users"></i> Relationship CRM</h2>
+          <div class="crm-list">
+            <div class="crm-item">
+              <div class="crm-avatar" style="background:#3366ff">S</div>
+              <div class="crm-info"><span class="crm-name">Sharma Sir</span><span class="crm-role">Mentor</span><span class="crm-area">Career</span></div>
+              <div class="crm-meta"><span>Last: 2 Jun</span><span>Next: 15 Jun</span></div>
+            </div>
+            <div class="crm-item">
+              <div class="crm-avatar" style="background:#34c759">M</div>
+              <div class="crm-info"><span class="crm-name">Mom</span><span class="crm-role">Family</span><span class="crm-area">Personal</span></div>
+              <div class="crm-meta"><span>Last: 10 Jun</span><span>Next: Call Today</span></div>
+            </div>
+            <div class="crm-item">
+              <div class="crm-avatar" style="background:#af52de">R</div>
+              <div class="crm-info"><span class="crm-name">Rahul (Parent)</span><span class="crm-role">Business</span><span class="crm-area">Rainbowz</span></div>
+              <div class="crm-meta"><span>Last: 8 Jun</span><span>Next: Follow Up</span></div>
+            </div>
+            <div class="crm-item">
+              <div class="crm-avatar" style="background:#ff9500">A</div>
+              <div class="crm-info"><span class="crm-name">Ananya</span><span class="crm-role">Friend</span><span class="crm-area">Relationships</span></div>
+              <div class="crm-meta"><span>Last: 5 Jun</span><span>Next: Weekend</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FINANCE — MONEY FLOW ENGINE ===== -->
+    <section class="section" id="section-finance">
+      <div class="section-h"><h1>Money Flow</h1><div style="display:flex;gap:8px"><button class="btn-p-sm" id="addTxBtn"><i class="fas fa-plus"></i> Transaction</button><button class="btn-p-sm" id="ppShowBtn"><i class="fas fa-cart-shopping"></i> Purchase Planner</button></div></div>
+      <div class="accounts-grid">
+        <div class="acct-card"><span class="acct-label">Cash</span><span class="acct-val">₹12,500</span><button class="acct-transfer" data-from="Cash">Transfer</button></div>
+        <div class="acct-card"><span class="acct-label">Bank</span><span class="acct-val">₹3,45,000</span><button class="acct-transfer" data-from="Bank">Transfer</button></div>
+        <div class="acct-card"><span class="acct-label">UPI (PhonePe)</span><span class="acct-val">₹4,200</span><button class="acct-transfer" data-from="UPI">Transfer</button></div>
+        <div class="acct-card"><span class="acct-label">Wallet</span><span class="acct-val">₹1,800</span><button class="acct-transfer" data-from="Wallet">Transfer</button></div>
+        <div class="acct-card inv"><span class="acct-label">Receivables</span><span class="acct-val">₹2,70,000</span></div>
+        <div class="acct-card inv"><span class="acct-label">Investments</span><span class="acct-val">₹7,80,000</span></div>
+        <div class="acct-card networth"><span class="acct-label">Net Worth</span><span class="acct-val">₹18,72,000</span></div>
+        <div class="acct-card cashflow"><span class="acct-label">Monthly In</span><span class="acct-val">₹2,15,000</span></div>
+        <div class="acct-card cashflow"><span class="acct-label">Monthly Out</span><span class="acct-val">-₹1,08,000</span></div>
+        <div class="acct-card cashflow success"><span class="acct-label">Free Cash Flow</span><span class="acct-val">₹1,07,000</span></div>
+      </div>
+      <div class="block" style="margin-top:20px">
+        <div class="card-h"><span class="badge-label">RECENT ACTIVITY</span></div>
+      <div class="tx-list">
+        <div class="tx-item"><div class="tx-dir in"><i class="fas fa-arrow-down"></i></div><div class="tx-info"><span class="tx-title">Client Payment — Web Dev</span><span>Income</span></div><span class="area-tag rainbowz">Rainbowz</span><span class="tx-amt in">+₹85,000</span></div>
+        <div class="tx-item"><div class="tx-dir out"><i class="fas fa-arrow-up"></i></div><div class="tx-info"><span class="tx-title">Rent Payment</span><span>Housing</span></div><span class="area-tag personal">Personal</span><span class="tx-amt out">-₹25,000</span></div>
+        <div class="tx-item"><div class="tx-dir in"><i class="fas fa-arrow-down"></i></div><div class="tx-info"><span class="tx-title">Consulting Retainer</span><span>Income</span></div><span class="area-tag career">Career</span><span class="tx-amt in">+₹50,000</span></div>
+      </div>
+      <!-- ===== PURCHASE PLANNER ===== -->
+      <div class="pp-outer" id="ppOuter" style="display:none">
+        <div class="block" style="margin-top:24px">
+          <div class="card-h"><span class="badge-label">PURCHASE PLANNER</span><button class="btn-ghost-sm" id="ppHideBtn" title="Close"><i class="fas fa-xmark"></i></button></div>
+            <div class="pp-tabs"><button class="pp-tab active" data-pptab="dashboard"><i class="fas fa-chart-pie"></i> Dashboard</button><button class="pp-tab" data-pptab="purchases"><i class="fas fa-list"></i> Purchases</button><button class="pp-tab" data-pptab="wishlist"><i class="fas fa-heart"></i> Wishlist</button><button class="pp-tab" data-pptab="goals"><i class="fas fa-flag-checkered"></i> Goals</button><button class="pp-tab" data-pptab="assets"><i class="fas fa-box"></i> Assets</button><button class="pp-tab" data-pptab="advisor"><i class="fas fa-robot"></i> Advisor</button></div>
+          <div class="pp-views">
+            <!-- DASHBOARD -->
+            <div class="pp-view active" data-ppview="dashboard">
+              <div class="pp-dash-stats" id="ppDashStats"></div>
+              <div class="pp-dash-grid">
+                <div class="card"><div class="card-h"><span>Readiness Score</span></div><div class="pp-readiness" id="ppReadiness"></div></div>
+                <div class="card"><div class="card-h"><span>Pipeline</span></div><div class="pp-pipeline" id="ppPipeline"></div></div>
+              </div>
+              <div class="card" style="margin-top:16px"><div class="card-h"><span>Upcoming Purchases</span></div><div class="pp-upcoming" id="ppUpcoming"></div></div>
+              <div class="card" style="margin-top:16px"><div class="card-h"><span>Category Breakdown</span></div><div class="pp-cat-breakdown" id="ppCatBreakdown"></div></div>
+            </div>
+            <!-- PURCHASES -->
+            <div class="pp-view" data-ppview="purchases">
+              <div class="card-h"><span>All Purchases</span><button class="btn-p-sm" id="ppNewBtn"><i class="fas fa-plus"></i> New Purchase</button></div>
+              <div class="pp-filter-bar"><input type="text" class="pp-search" id="ppSearch" placeholder="Search purchases..."><select class="pp-filter" id="ppStageFilter"><option value="all">All Stages</option><option value="wishlist">Wishlist</option><option value="research">Research</option><option value="compare">Compare</option><option value="review">Decision Review</option><option value="approved">Approved</option><option value="purchased">Purchased</option></select></div>
+              <div class="pp-grid" id="ppGrid"></div>
+            </div>
+            <!-- WISHLIST -->
+            <div class="pp-view" data-ppview="wishlist">
+              <div class="card-h"><span>Wishlist</span><button class="btn-p-sm" id="ppWishBtn"><i class="fas fa-plus"></i> Add to Wishlist</button></div>
+              <div class="pp-wish-grid" id="ppWishGrid"></div>
+            </div>
+            <!-- GOALS -->
+            <div class="pp-view" data-ppview="goals">
+              <div class="card-h"><span>Life Goals & Dreams</span><button class="btn-p-sm" id="ppGoalBtn"><i class="fas fa-plus"></i> New Goal</button></div>
+              <div class="pp-goal-grid" id="ppGoalGrid"></div>
+            </div>
+            <!-- ASSETS -->
+            <div class="pp-view" data-ppview="assets">
+              <div class="card-h"><span>Asset Registry</span><button class="btn-p-sm" id="ppAssetBtn"><i class="fas fa-plus"></i> Add Asset</button></div>
+              <div class="pp-asset-grid" id="ppAssetGrid"></div>
+            </div>
+            <!-- ADVISOR -->
+            <div class="pp-view" data-ppview="advisor">
+              <div class="pp-advisor-chat">
+                <div class="pp-advisor-msgs" id="ppAdvisorMsgs">
+                  <div class="pp-advisor-msg advisor"><i class="fas fa-robot"></i> <span>Hello! I'm your Purchase Advisor. I can help you evaluate purchases, check financial readiness, and suggest optimal timing. Ask me anything!</span></div>
+                </div>
+                <div class="pp-advisor-input"><input type="text" id="ppAdvisorInput" placeholder="Ask about a purchase..."><button id="ppAdvisorSend"><i class="fas fa-paper-plane"></i></button></div>
+              </div>
+              <div class="pp-advisor-suggestions">
+                <button class="pp-suggest-btn" data-q="Should I buy the MacBook Pro?">Should I buy MacBook Pro?</button>
+                <button class="pp-suggest-btn" data-q="What can I afford this month?">What can I afford this month?</button>
+                <button class="pp-suggest-btn" data-q="Analyze my purchase readiness">Analyze my purchase readiness</button>
+                <button class="pp-suggest-btn" data-q="What should I prioritize buying?">What should I prioritize buying?</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- PURCHASE EDITOR OVERLAY -->
+        <div class="inbox-overlay hidden" id="ppOverlay"><div class="inbox-modal" style="max-width:560px">
+          <div class="inbox-h"><span id="ppOverlayTitle">New Purchase</span><button class="inbox-close" id="ppOverlayClose"><i class="fas fa-xmark"></i></button></div>
+          <div class="pp-form">
+            <div class="pp-form-row"><div class="pp-field"><label>Name</label><input type="text" id="ppFName" placeholder="e.g. MacBook Pro M4"></div><div class="pp-field"><label>Cost (₹)</label><input type="number" id="ppFCost" placeholder="e.g. 199000"></div></div>
+            <div class="pp-form-row"><div class="pp-field"><label>Category</label><select id="ppFCat"><option value="technology">Technology</option><option value="workspace">Workspace</option><option value="learning">Learning</option><option value="lifestyle">Lifestyle</option><option value="photography">Photography</option><option value="investments">Investments</option></select></div><div class="pp-field"><label>Priority</label><select id="ppFPriority"><option value="must-have">Must Have</option><option value="important">Important</option><option value="nice-to-have">Nice To Have</option><option value="luxury">Luxury</option><option value="dream">Dream Purchase</option></select></div></div>
+            <div class="pp-form-row"><div class="pp-field"><label>Type</label><select id="ppFType"><option value="one-time">One-Time</option><option value="subscription">Subscription</option><option value="installment">Installment</option></select></div><div class="pp-field"><label>Expected Date</label><input type="date" id="ppFDate"></div></div>
+            <div class="pp-form-row"><div class="pp-field"><label>Vendor</label><input type="text" id="ppFVendor" placeholder="e.g. Amazon"></div><div class="pp-field"><label>Link</label><input type="url" id="pFLink" placeholder="URL"></div></div>
+            <div class="pp-field"><label>Description</label><textarea id="ppFDesc" rows="2" placeholder="Why this purchase?"></textarea></div>
+            <div class="pp-form-row"><div class="pp-field"><label>Reason</label><input type="text" id="ppFReason" placeholder="Why do you need this?"></div><div class="pp-field"><label>Expected Benefit</label><input type="text" id="ppFBenefit" placeholder="What will it improve?"></div></div>
+            <div class="pp-form-row"><div class="pp-field"><label>Tags</label><input type="text" id="ppFTags" placeholder="work, productivity"></div><div class="pp-field"><label>Stage</label><select id="ppFStage"><option value="wishlist">Wishlist</option><option value="research">Research</option><option value="compare">Compare</option><option value="review">Decision Review</option><option value="approved">Approved</option><option value="purchased">Purchased</option></select></div></div>
+            <div class="pp-form-row pp-trigger-row">
+              <label class="pp-check-label"><input type="checkbox" id="ppFTriggerEnabled"> <span>Enable savings trigger</span></label>
+              <div class="pp-field"><label>Trigger Type</label><select id="ppFTriggerType"><option value="savings">Savings Target</option><option value="income">Income Milestone</option><option value="date">Date Based</option><option value="custom">Custom</option></select></div>
+              <div class="pp-field"><label>Trigger Value (₹)</label><input type="number" id="ppFTriggerVal" placeholder="e.g. 100000"></div>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn-ghost-sm" id="ppFCancel">Cancel</button><button class="btn-p" id="ppFSave">Save Purchase</button></div>
+          </div>
+        </div></div>
+        <!-- GOAL EDITOR OVERLAY -->
+        <div class="inbox-overlay hidden" id="ppGoalOverlay"><div class="inbox-modal" style="max-width:520px">
+          <div class="inbox-h"><span id="ppGoalOverlayTitle">New Goal</span><button class="inbox-close" id="ppGoalOverlayClose"><i class="fas fa-xmark"></i></button></div>
+          <div class="pp-form">
+            <div class="pp-form-row">
+              <div class="pp-field"><label>Goal</label><input type="text" id="ppGFName" placeholder="e.g. Travel to Japan"></div>
+              <div class="pp-field"><label>Estimated Cost (₹)</label><input type="number" id="ppGFCost" placeholder="e.g. 300000"></div>
+            </div>
+            <div class="pp-form-row">
+              <div class="pp-field"><label>Category</label><select id="ppGFCat"><option value="travel">Travel</option><option value="education">Education</option><option value="lifestyle">Lifestyle</option><option value="health">Health</option><option value="career">Career</option><option value="family">Family</option><option value="financial">Financial</option><option value="other">Other</option></select></div>
+              <div class="pp-field"><label>Target Date</label><input type="date" id="ppGFDate"></div>
+            </div>
+            <div class="pp-field"><label>Why this goal?</label><textarea id="ppGFDesc" rows="2" placeholder="What makes this meaningful to you?"></textarea></div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn-ghost-sm" id="ppGFCancel">Cancel</button><button class="btn-p" id="ppGFSave">Save Goal</button></div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ===== AI — CHIEF OF STAFF ===== -->
+    <section class="section" id="section-ai">
+      <div class="section-h"><h1>AI Chief of Staff</h1></div>
+      <div class="ai-hero">
+        <div class="ai-input-area">
+          <i class="fas fa-sparkles ai-prefix"></i>
+          <input type="text" class="ai-input" id="aiInput" placeholder="Ask anything about your system..." autocomplete="off">
+          <button class="ai-go" id="aiGo"><i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="ai-chips">
+          <button class="ai-chip" data-cmd="Analyze my system health"><i class="fas fa-heartbeat"></i> System health</button>
+          <button class="ai-chip" data-cmd="What is blocked right now"><i class="fas fa-exclamation-triangle"></i> Blocked items</button>
+          <button class="ai-chip" data-cmd="Show me this week summary"><i class="fas fa-calendar-week"></i> Week summary</button>
+          <button class="ai-chip" data-cmd="Find patterns in my energy"><i class="fas fa-chart-line"></i> Energy patterns</button>
+          <button class="ai-chip" data-cmd="What should I prioritize"><i class="fas fa-bullseye"></i> Prioritize</button>
+          <button class="ai-chip" data-cmd="Review my project health"><i class="fas fa-project-diagram"></i> Project health</button>
+          <button class="ai-chip" data-cmd="Show overloaded days"><i class="fas fa-exclamation-triangle"></i> Overloaded days</button>
+          <button class="ai-chip" data-cmd="Show study gaps"><i class="fas fa-graduation-cap"></i> Study gaps</button>
+          <button class="ai-chip" data-cmd="Show free time"><i class="fas fa-clock"></i> Free time</button>
+          <button class="ai-chip" data-cmd="Generate weekly schedule"><i class="fas fa-calendar-week"></i> Generate week</button>
+        </div>
+      </div>
+      <div class="ai-response" id="aiResponse" style="display:none">
+        <div class="ai-r-h"><i class="fas fa-sparkles"></i> Response</div>
+        <div class="ai-r-b" id="aiRBody"></div>
+      </div>
+      <div class="system-state">
+        <h3>System Intelligence</h3>
+        <div class="ss-grid">
+          <div class="ss-item"><span>Today's Tasks</span><strong>10</strong></div>
+          <div class="ss-item"><span>Completed</span><strong id="ssDone">0</strong></div>
+          <div class="ss-item"><span>Overdue</span><strong class="red">4</strong></div>
+          <div class="ss-item"><span>Blocked</span><strong class="amber">3</strong></div>
+          <div class="ss-item"><span>Projects</span><strong>4</strong></div>
+          <div class="ss-item"><span>Decisions</span><strong>12</strong></div>
+          <div class="ss-item"><span>Contacts</span><strong>8</strong></div>
+          <div class="ss-item"><span>Focus Hours</span><strong>12</strong></div>
+          <div class="ss-item"><span>Energy Avg</span><strong>6.5</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHATSAPP OPERATIONS HUB ===== -->
+    <section class="section" id="section-whatsapp">
+      <div class="section-h"><h1>WhatsApp Hub</h1></div>
+
+      <div class="wa-grid">
+        <div class="card wa-stat"><i class="fas fa-users wa-stat-icon"></i><span class="wa-stat-val">1,247</span><span class="wa-stat-lbl">Total Contacts</span></div>
+        <div class="card wa-stat"><i class="fas fa-comments wa-stat-icon"></i><span class="wa-stat-val">18</span><span class="wa-stat-lbl">Active Conversations</span></div>
+        <div class="card wa-stat"><i class="fas fa-paper-plane wa-stat-icon"></i><span class="wa-stat-val">342</span><span class="wa-stat-lbl">Sent Today</span></div>
+        <div class="card wa-stat warn"><i class="fas fa-reply wa-stat-icon"></i><span class="wa-stat-val">7</span><span class="wa-stat-lbl">Pending Replies</span></div>
+        <div class="card wa-stat"><i class="fas fa-chart-simple wa-stat-icon"></i><span class="wa-stat-val">68%</span><span class="wa-stat-lbl">Campaign Conv.</span></div>
+        <div class="card wa-stat accent"><i class="fas fa-clock wa-stat-icon"></i><span class="wa-stat-val">12</span><span class="wa-stat-lbl">Follow-ups Today</span></div>
+      </div>
+
+      <div class="wa-tabs">
+        <button class="wa-tab active" data-wa="dashboard">Dashboard</button>
+        <button class="wa-tab" data-wa="contacts">Contacts</button>
+        <button class="wa-tab" data-wa="campaigns">Campaigns</button>
+        <button class="wa-tab" data-wa="scheduled">Scheduled</button>
+        <button class="wa-tab" data-wa="automation">Automation</button>
+        <button class="wa-tab" data-wa="templates">Templates</button>
+        <button class="wa-tab" data-wa="analytics">Analytics</button>
+        <button class="wa-tab" data-wa="api">API</button>
+      </div>
+
+      <div class="wa-panel active" data-wa="dashboard">
+        <div class="wa-two-col">
+          <div class="wa-col">
+            <div class="card">
+              <div class="card-h"><span class="badge-label">RECENT CONVERSATIONS</span></div>
+              <div class="wa-conv-list">
+                <div class="wa-conv"><div class="wa-c-av">PK</div><div class="wa-c-info"><span class="wa-c-name">Priya Kapoor</span><span class="wa-c-msg">Yes, we'd love a demo for our daughter</span></div><span class="wa-c-time">2m ago</span><span class="wa-c-badge">New</span></div>
+                <div class="wa-conv"><div class="wa-c-av">RS</div><div class="wa-c-info"><span class="wa-c-name">Rahul Sharma</span><span class="wa-c-msg">Thanks for the follow-up, we'll visit tomorrow</span></div><span class="wa-c-time">15m ago</span><span class="wa-c-badge reply">Replied</span></div>
+                <div class="wa-conv"><div class="wa-c-av">AM</div><div class="wa-c-info"><span class="wa-c-name">Anita Mehta</span><span class="wa-c-msg">Can you share the fee structure for trial?</span></div><span class="wa-c-time">1h ago</span><span class="wa-c-badge">New</span></div>
+                <div class="wa-conv"><div class="wa-c-av">VK</div><div class="wa-c-info"><span class="wa-c-name">Vikram Kumar</span><span class="wa-c-msg">Trial class went well, we'll confirm by Friday</span></div><span class="wa-c-time">3h ago</span><span class="wa-c-badge reply">Replied</span></div>
+                <div class="wa-conv"><div class="wa-c-av">SJ</div><div class="wa-c-info"><span class="wa-c-name">Sunita Jain</span><span class="wa-c-msg">Is there a weekend batch available?</span></div><span class="wa-c-time">5h ago</span><span class="wa-c-badge">New</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h"><span class="badge-label">CAMPAIGN PERFORMANCE</span></div>
+              <div class="wa-camp-list">
+                <div class="wa-camp-item"><div class="wa-camp-info"><span>Summer Camp 2025</span><span class="area-tag rainbowz">Active</span></div><div class="wa-camp-bar"><div class="wa-camp-fill" style="width:78%"></div></div><span>78% delivered</span></div>
+                <div class="wa-camp-item"><div class="wa-camp-info"><span>Fee Reminder - June</span><span class="area-tag">Completed</span></div><div class="wa-camp-bar"><div class="wa-camp-fill" style="width:100%"></div></div><span>100% delivered</span></div>
+                <div class="wa-camp-item"><div class="wa-camp-info"><span>New Batch Intake</span><span class="area-tag rainbowz">Draft</span></div><div class="wa-camp-bar"><div class="wa-camp-fill" style="width:0%"></div></div><span>Not sent</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="wa-col">
+            <div class="card">
+              <div class="card-h"><span class="badge-label accent">AUTOMATION STATUS</span></div>
+              <div class="wa-auto-list">
+                <div class="wa-auto-item on"><i class="fas fa-circle"></i><span>New Lead → Welcome Message</span><span class="wa-auto-stat">Active</span></div>
+                <div class="wa-auto-item on"><i class="fas fa-circle"></i><span>Demo Scheduled → Reminder (24h)</span><span class="wa-auto-stat">Active</span></div>
+                <div class="wa-auto-item"><i class="fas fa-circle" style="color:var(--t3)"></i><span>Trial Complete → Follow-up</span><span class="wa-auto-stat">Paused</span></div>
+                <div class="wa-auto-item on"><i class="fas fa-circle"></i><span>Fee Due → Payment Reminder</span><span class="wa-auto-stat">Active</span></div>
+                <div class="wa-auto-item on"><i class="fas fa-circle"></i><span>Birthday → Auto Wishes</span><span class="wa-auto-stat">Active</span></div>
+                <div class="wa-auto-item"><i class="fas fa-circle" style="color:var(--t3)"></i><span>No Reply 7 Days → Follow-up</span><span class="wa-auto-stat">Draft</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h"><span class="badge-label">QUICK ACTIONS</span></div>
+              <div class="wa-actions">
+                <button class="btn-p-sm" id="waNewCampaign"><i class="fas fa-bullhorn"></i> New Campaign</button>
+                <button class="btn-p-sm" id="waImport"><i class="fas fa-upload"></i> Import Contacts</button>
+                <button class="btn-p-sm" id="waNewTemplate"><i class="fas fa-file-lines"></i> New Template</button>
+                <button class="btn-p-sm" id="waScheduleMsg"><i class="fas fa-clock"></i> Schedule Message</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wa-panel" data-wa="contacts">
+        <div class="wa-section-h">
+          <span>Contact Management</span>
+          <div>
+            <button class="btn-p-sm"><i class="fas fa-plus"></i> Add Contact</button>
+            <button class="btn-ghost-sm"><i class="fas fa-download"></i> Import</button>
+          </div>
+        </div>
+        <div class="wa-tags">
+          <span class="wa-tag active">All</span>
+          <span class="wa-tag">New Lead</span>
+          <span class="wa-tag">Interested</span>
+          <span class="wa-tag">Demo Booked</span>
+          <span class="wa-tag">Trial Student</span>
+          <span class="wa-tag">Parent Follow-up</span>
+          <span class="wa-tag">Admission Done</span>
+          <span class="wa-tag">Franchise Lead</span>
+          <span class="wa-tag">VIP Parent</span>
+          <span class="wa-tag">Inactive Lead</span>
+        </div>
+        <div class="wa-table-wrap">
+          <table class="wa-table">
+            <thead><tr><th>Name</th><th>Mobile</th><th>Parent</th><th>Student</th><th>City</th><th>Tags</th><th>Status</th><th>Last Contact</th><th>Staff</th></tr></thead>
+            <tbody>
+              <tr><td>Priya Kapoor</td><td>+91 98765 43210</td><td>—</td><td>Anaya Kapoor</td><td>Mumbai</td><td><span class="wa-tag-sm interested">Interested</span><span class="wa-tag-sm demo">Demo Booked</span></td><td><span class="wa-status hot">Hot</span></td><td>2m ago</td><td>Gitansh</td></tr>
+              <tr><td>Rahul Sharma</td><td>+91 87654 32109</td><td>Rahul Sharma</td><td>Arjun Sharma</td><td>Delhi</td><td><span class="wa-tag-sm trial">Trial Student</span></td><td><span class="wa-status warm">Warm</span></td><td>15m ago</td><td>Gitansh</td></tr>
+              <tr><td>Anita Mehta</td><td>+91 76543 21098</td><td>Anita Mehta</td><td>Ishaan Mehta</td><td>Pune</td><td><span class="wa-tag-sm lead">New Lead</span></td><td><span class="wa-status new">New</span></td><td>1h ago</td><td>—</td></tr>
+              <tr><td>Vikram Kumar</td><td>+91 65432 10987</td><td>Vikram Kumar</td><td>Neha Kumar</td><td>Bangalore</td><td><span class="wa-tag-sm followup">Parent Follow-up</span></td><td><span class="wa-status warm">Warm</span></td><td>3h ago</td><td>Gitansh</td></tr>
+              <tr><td>Sunita Jain</td><td>+91 54321 09876</td><td>Sunita Jain</td><td>Rohit Jain</td><td>Jaipur</td><td><span class="wa-tag-sm lead">New Lead</span></td><td><span class="wa-status new">New</span></td><td>5h ago</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="wa-panel" data-wa="campaigns">
+        <div class="wa-section-h">
+          <span>Bulk Messaging</span>
+          <button class="btn-p-sm"><i class="fas fa-plus"></i> Create Campaign</button>
+        </div>
+        <div class="wa-two-col">
+          <div class="wa-col">
+            <div class="card">
+              <div class="card-h"><span class="badge-label">ACTIVE CAMPAIGNS</span></div>
+              <div class="wa-camp-list">
+                <div class="wa-camp-item"><div class="wa-camp-info"><span>Summer Camp 2025</span><span class="area-tag rainbowz">Scheduled: Jun 20</span></div><span class="wa-stat-sm">450 contacts</span><span class="wa-stat-sm">Media: Images</span></div>
+                <div class="wa-camp-item"><div class="wa-camp-info"><span>Festival Greetings - Diwali</span><span class="area-tag">Draft</span></div><span class="wa-stat-sm">1,200 contacts</span><span class="wa-stat-sm">Media: Text</span></div>
+                <div class="wa-camp-item"><div class="wa-camp-info"><span>New Batch Intake</span><span class="area-tag rainbowz">Draft</span></div><span class="wa-stat-sm">800 contacts</span><span class="wa-stat-sm">Media: PDF Brochure</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="wa-col">
+            <div class="card">
+              <div class="card-h"><span class="badge-label">AUDIENCE FILTERS</span></div>
+              <div class="wa-filter-list">
+                <label class="wa-filter"><input type="checkbox"> All Parents</label>
+                <label class="wa-filter"><input type="checkbox"> Demo Parents</label>
+                <label class="wa-filter"><input type="checkbox"> Trial Students</label>
+                <label class="wa-filter"><input type="checkbox"> Existing Students</label>
+                <label class="wa-filter"><input type="checkbox"> Franchise Leads</label>
+                <label class="wa-filter"><input type="checkbox"> Custom Tags</label>
+              </div>
+              <div style="margin-top:14px">
+                <span class="badge-label">MEDIA SUPPORT</span>
+                <div class="wa-media-chips">
+                  <span class="wa-media-chip"><i class="fas fa-font"></i> Text</span>
+                  <span class="wa-media-chip"><i class="fas fa-image"></i> Images</span>
+                  <span class="wa-media-chip"><i class="fas fa-file-pdf"></i> PDF</span>
+                  <span class="wa-media-chip"><i class="fas fa-video"></i> Videos</span>
+                  <span class="wa-media-chip"><i class="fas fa-file"></i> Documents</span>
+                  <span class="wa-media-chip"><i class="fas fa-book"></i> Brochures</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wa-panel" data-wa="scheduled">
+        <div class="wa-section-h">
+          <span>Scheduled Messages</span>
+          <button class="btn-p-sm"><i class="fas fa-plus"></i> Schedule New</button>
+        </div>
+        <div class="wa-two-col">
+          <div class="wa-col">
+            <div class="card">
+              <div class="card-h"><span class="badge-label">UPCOMING</span></div>
+              <div class="wa-auto-list">
+                <div class="wa-auto-item"><i class="fas fa-cake-candles"></i><span>Birthday: Priya Kapoor</span><span class="wa-auto-stat">Jun 15</span></div>
+                <div class="wa-auto-item"><i class="fas fa-indian-rupee-sign"></i><span>Fee Reminder - Batch A</span><span class="wa-auto-stat">Jun 20, 10AM</span></div>
+                <div class="wa-auto-item"><i class="fas fa-calendar-check"></i><span>Trial Reminder: Arjun</span><span class="wa-auto-stat">Jun 18, 9AM</span></div>
+                <div class="wa-auto-item"><i class="fas fa-calendar"></i><span>Demo Reminder: Anaya</span><span class="wa-auto-stat">Jun 22, 11AM</span></div>
+                <div class="wa-auto-item"><i class="fas fa-hands-praying"></i><span>Festival Greeting - Eid</span><span class="wa-auto-stat">Jun 28</span></div>
+                <div class="wa-auto-item"><i class="fas fa-phone"></i><span>Parent Follow-up: Batch B</span><span class="wa-auto-stat">Jun 25, 2PM</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="wa-col">
+            <div class="card">
+              <div class="card-h"><span class="badge-label accent">AUTO-SCHEDULE TYPES</span></div>
+              <div class="wa-chips-grid">
+                <span class="wa-chip"><i class="fas fa-cake-candles"></i> Birthday Wishes</span>
+                <span class="wa-chip"><i class="fas fa-indian-rupee-sign"></i> Fee Reminder</span>
+                <span class="wa-chip"><i class="fas fa-calendar-check"></i> Trial Reminder</span>
+                <span class="wa-chip"><i class="fas fa-calendar"></i> Demo Reminder</span>
+                <span class="wa-chip"><i class="fas fa-hands-praying"></i> Festival Greetings</span>
+                <span class="wa-chip"><i class="fas fa-phone"></i> Parent Follow-up</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wa-panel" data-wa="automation">
+        <div class="wa-section-h">
+          <span>Automation Engine</span>
+          <button class="btn-p-sm"><i class="fas fa-plus"></i> New Rule</button>
+        </div>
+        <div class="wa-auto-flow">
+          <div class="card wa-flow-card">
+            <div class="wa-flow-trigger"><i class="fas fa-user-plus"></i> New Lead Added</div>
+            <i class="fas fa-arrow-down wa-flow-arrow"></i>
+            <div class="wa-flow-action"><i class="fas fa-paper-plane"></i> Send Welcome Message</div>
+          </div>
+          <div class="card wa-flow-card">
+            <div class="wa-flow-trigger"><i class="fas fa-calendar-check"></i> Demo Scheduled</div>
+            <i class="fas fa-arrow-down wa-flow-arrow"></i>
+            <div class="wa-flow-action"><i class="fas fa-clock"></i> Send Reminder 24h Before</div>
+          </div>
+          <div class="card wa-flow-card">
+            <div class="wa-flow-trigger"><i class="fas fa-graduation-cap"></i> Trial Completed</div>
+            <i class="fas fa-arrow-down wa-flow-arrow"></i>
+            <div class="wa-flow-action"><i class="fas fa-phone"></i> Send Admission Follow-up</div>
+          </div>
+          <div class="card wa-flow-card">
+            <div class="wa-flow-trigger"><i class="fas fa-indian-rupee-sign"></i> Fee Due</div>
+            <i class="fas fa-arrow-down wa-flow-arrow"></i>
+            <div class="wa-flow-action"><i class="fas fa-bell"></i> Send Payment Reminder</div>
+          </div>
+          <div class="card wa-flow-card">
+            <div class="wa-flow-trigger"><i class="fas fa-cake-candles"></i> Birthday</div>
+            <i class="fas fa-arrow-down wa-flow-arrow"></i>
+            <div class="wa-flow-action"><i class="fas fa-heart"></i> Send Birthday Wish</div>
+          </div>
+          <div class="card wa-flow-card">
+            <div class="wa-flow-trigger"><i class="fas fa-message-slash"></i> No Reply for 7 Days</div>
+            <i class="fas fa-arrow-down wa-flow-arrow"></i>
+            <div class="wa-flow-action"><i class="fas fa-redo"></i> Follow-up Message</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wa-panel" data-wa="templates">
+        <div class="wa-section-h">
+          <span>Template Library</span>
+          <button class="btn-p-sm"><i class="fas fa-plus"></i> New Template</button>
+        </div>
+        <div class="wa-tmpl-cats">
+          <span class="wa-tmpl-cat active">All</span>
+          <span class="wa-tmpl-cat">Admissions</span>
+          <span class="wa-tmpl-cat">Follow-up</span>
+          <span class="wa-tmpl-cat">Trial</span>
+          <span class="wa-tmpl-cat">Fee Collection</span>
+          <span class="wa-tmpl-cat">Birthday</span>
+          <span class="wa-tmpl-cat">Festival</span>
+          <span class="wa-tmpl-cat">Marketing</span>
+          <span class="wa-tmpl-cat">Franchise</span>
+        </div>
+        <div class="wa-tmpl-grid">
+          <div class="card wa-tmpl-card">
+            <span class="wa-tmpl-cat-tag">Admissions</span>
+            <strong>Welcome to Rainbowz!</strong>
+            <p>Hi {{parent}}, welcome to Rainbowz! We're excited to have {{student}} with us. Here's what to expect in the first week...</p>
+            <span class="wa-tmpl-meta">Used 48 times</span>
+          </div>
+          <div class="card wa-tmpl-card">
+            <span class="wa-tmpl-cat-tag follow">Follow-up</span>
+            <strong>Demo Follow-up</strong>
+            <p>Hi {{parent}}, thank you for attending the demo. Would you like to schedule a trial class for {{student}}?</p>
+            <span class="wa-tmpl-meta">Used 32 times</span>
+          </div>
+          <div class="card wa-tmpl-card">
+            <span class="wa-tmpl-cat-tag fee">Fee Collection</span>
+            <strong>Fee Reminder</strong>
+            <p>Dear {{parent}}, this is a reminder that the fee of ₹{{amount}} for {{student}} is due on {{date}}.</p>
+            <span class="wa-tmpl-meta">Used 120 times</span>
+          </div>
+          <div class="card wa-tmpl-card">
+            <span class="wa-tmpl-cat-tag trial">Trial</span>
+            <strong>Trial Confirmation</strong>
+            <p>Hi {{parent}}, your trial class for {{student}} is confirmed on {{date}} at {{time}}. See you at Rainbowz!</p>
+            <span class="wa-tmpl-meta">Used 56 times</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wa-panel" data-wa="analytics">
+        <div class="wa-section-h"><span>Campaign Analytics</span></div>
+        <div class="wa-analytics-grid">
+          <div class="card wa-analytic"><span class="wa-analytic-val">3,420</span><span class="wa-analytic-lbl">Sent</span></div>
+          <div class="card wa-analytic"><span class="wa-analytic-val">3,108</span><span class="wa-analytic-lbl">Delivered</span><span class="wa-analytic-pct">91%</span></div>
+          <div class="card wa-analytic"><span class="wa-analytic-val">2,415</span><span class="wa-analytic-lbl">Read</span><span class="wa-analytic-pct">78%</span></div>
+          <div class="card wa-analytic"><span class="wa-analytic-val">1,892</span><span class="wa-analytic-lbl">Clicked</span><span class="wa-analytic-pct">61%</span></div>
+          <div class="card wa-analytic"><span class="wa-analytic-val">856</span><span class="wa-analytic-lbl">Replied</span><span class="wa-analytic-pct">28%</span></div>
+          <div class="card wa-analytic"><span class="wa-analytic-val">24%</span><span class="wa-analytic-lbl">Conversion</span></div>
+          <div class="card wa-analytic accent"><span class="wa-analytic-val">38</span><span class="wa-analytic-lbl">Admissions</span></div>
+          <div class="card wa-analytic accent"><span class="wa-analytic-val">₹4,56,000</span><span class="wa-analytic-lbl">Revenue Generated</span></div>
+        </div>
+      </div>
+
+      <div class="wa-panel" data-wa="api">
+        <div class="wa-section-h"><span>API Center</span></div>
+        <div class="wa-api-layout">
+          <div class="wa-api-main">
+            <div class="card">
+              <div class="card-h"><span class="badge-label">API CONFIGURATION</span></div>
+              <div class="wa-form">
+                <div class="wa-fg"><label>API Name</label><input type="text" id="waApiName" placeholder="e.g. Local Gateway, Meta Cloud"></div>
+                <div class="wa-fg"><label>Token / API Key</label><input type="password" id="waApiToken" placeholder="Enter your API token"></div>
+                <div class="wa-fg"><label>Webhook URL</label><input type="url" id="waWebhook" placeholder="https://your-server.com/webhook"></div>
+                <div class="wa-fg"><label>Local Server URL</label><input type="url" id="waServerUrl" placeholder="http://localhost:3000"></div>
+                <div class="wa-fg wa-fg-sm"><label>Rate Limit (msg/sec)</label><input type="number" id="waRateLimit" value="1" min="1"></div>
+                <div class="wa-fg wa-fg-sm"><label>Sync Interval (sec)</label><input type="number" id="waSyncInterval" value="30" min="5"></div>
+                <div class="wa-form-actions">
+                  <button class="btn-p" id="waSaveConfig"><i class="fas fa-floppy-disk"></i> Save</button>
+                  <button class="btn-p" id="waTestConn" style="background:var(--green)"><i class="fas fa-plug"></i> Test Connection</button>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h"><span class="badge-label">CONNECTED APIS</span></div>
+              <div class="wa-api-list">
+                <div class="wa-api-item"><i class="fas fa-check-circle" style="color:var(--green)"></i><span>Meta Cloud API</span><span class="wa-api-stat connected">Connected</span></div>
+                <div class="wa-api-item"><i class="fas fa-check-circle" style="color:var(--green)"></i><span>Local WhatsApp Gateway</span><span class="wa-api-stat connected">Connected</span></div>
+                <div class="wa-api-item"><i class="fas fa-circle" style="color:var(--t3)"></i><span>WhatsApp Business API</span><span class="wa-api-stat">Not Connected</span></div>
+                <div class="wa-api-item"><i class="fas fa-circle" style="color:var(--t3)"></i><span>Self Hosted API</span><span class="wa-api-stat">Not Connected</span></div>
+                <div class="wa-api-item"><i class="fas fa-circle" style="color:var(--t3)"></i><span>Custom Webhooks</span><span class="wa-api-stat">Not Connected</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="wa-api-side">
+            <div class="card">
+              <div class="card-h"><span class="badge-label">LOCAL SERVER</span></div>
+              <div class="wa-local">
+                <div class="wa-local-status off"><i class="fas fa-circle"></i> Disconnected</div>
+                <div class="wa-local-features">
+                  <span><i class="fas fa-qrcode"></i> QR Login</span>
+                  <span><i class="fas fa-rotate"></i> Auto Reconnect</span>
+                  <span><i class="fas fa-layer-group"></i> Multi-Device</span>
+                  <span><i class="fas fa-database"></i> Local DB</span>
+                </div>
+                <div class="wa-server-info">
+                  <span class="wa-si-item"><span class="wa-si-lbl">Status</span><span class="wa-si-val off">Offline</span></span>
+                  <span class="wa-si-item"><span class="wa-si-lbl">Last Sync</span><span class="wa-si-val">—</span></span>
+                  <span class="wa-si-item"><span class="wa-si-lbl">Messages Today</span><span class="wa-si-val">0</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h"><span class="badge-label">CONNECTION LOG</span></div>
+              <div class="wa-log" id="waLog">
+                <div class="wa-log-entry info"><i class="fas fa-info-circle"></i> Ready to connect</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+</div>
+
+<!-- UNIFIED INBOX MODAL -->
+<div class="inbox-overlay hidden" id="inboxOverlay">
+  <div class="inbox-modal">
+    <div class="inbox-h">
+      <span><i class="fas fa-inbox"></i> Unified Inbox</span>
+      <button class="inbox-close" id="inboxClose"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="inbox-capture">
+      <input type="text" class="inbox-input" id="inboxInput" placeholder="Capture anything — task, idea, note, expense, decision...">
+      <div class="inbox-type-select">
+        <button class="it active" data-t="task"><i class="fas fa-check-circle"></i> Task</button>
+        <button class="it" data-t="idea"><i class="fas fa-lightbulb"></i> Idea</button>
+        <button class="it" data-t="note"><i class="fas fa-file-lines"></i> Note</button>
+        <button class="it" data-t="expense"><i class="fas fa-indian-rupee-sign"></i> Expense</button>
+        <button class="it" data-t="decision"><i class="fas fa-scale-balanced"></i> Decision</button>
+      </div>
+      <div class="inbox-extras">
+        <select class="inbox-area" id="inboxArea"><option value="">Life Area...</option><option>Personal</option><option>Health</option><option>Learning</option><option>Finance</option><option>Relationships</option><option>Rainbowz</option><option>Career</option><option>Software</option></select>
+        <select class="inbox-priority" id="inboxPriority"><option value="">Priority...</option><option>Low</option><option>Medium</option><option>High</option></select>
+        <input type="text" class="inbox-amount" id="inboxAmount" placeholder="Amount (for expenses)" style="display:none">
+        <button class="btn-p" id="inboxCaptureBtn"><i class="fas fa-inbox"></i> Capture</button>
+      </div>
+    </div>
+    <div class="inbox-items">
+      <div class="inbox-section-h"><span>Unprocessed</span><span class="inbox-count-label" id="inboxItemCount">5</span></div>
+      <div class="inbox-list" id="inboxList">
+        <div class="inbox-entry" data-id="ii1">
+          <span class="ie-icon task"><i class="fas fa-check-circle"></i></span>
+          <span class="ie-text">Research CRM tools for Rainbowz</span>
+          <span class="area-tag rainbowz">Rainbowz</span>
+          <button class="ie-classify" data-type="task" data-area="rainbowz"><i class="fas fa-check"></i></button>
+        </div>
+        <div class="inbox-entry" data-id="ii2">
+          <span class="ie-icon idea"><i class="fas fa-lightbulb"></i></span>
+          <span class="ie-text">Build automated invoice system</span>
+          <button class="ie-classify" data-type="task" data-area="software"><i class="fas fa-check"></i></button>
+        </div>
+        <div class="inbox-entry" data-id="ii3">
+          <span class="ie-icon note"><i class="fas fa-file-lines"></i></span>
+          <span class="ie-text">Bhagavad Gita Chapter 3 notes</span>
+          <button class="ie-classify" data-type="note" data-area="personal"><i class="fas fa-check"></i></button>
+        </div>
+        <div class="inbox-entry" data-id="ii4">
+          <span class="ie-icon expense"><i class="fas fa-indian-rupee-sign"></i></span>
+          <span class="ie-text">Paid ₹3,500 for electricity bill</span>
+          <button class="ie-classify" data-type="expense" data-area="personal"><i class="fas fa-check"></i></button>
+        </div>
+        <div class="inbox-entry" data-id="ii5">
+          <span class="ie-icon decision"><i class="fas fa-scale-balanced"></i></span>
+          <span class="ie-text">Decide: AWS vs GCP for Inventory</span>
+          <button class="ie-classify" data-type="decision" data-area="software"><i class="fas fa-check"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="inbox-footer">GTD Workflow: Capture \u2192 Clarify \u2192 Organize \u2192 Reflect \u2192 Engage</div>
+  </div>
+</div>
+
+<!-- TIME COMMAND CENTER OVERLAY -->
+<div class="inbox-overlay hidden" id="timeOverlay">
+  <div class="inbox-modal time-modal">
+    <div class="inbox-h">
+      <span><i class="fas fa-timeline"></i> Time Command Center</span>
+      <button class="inbox-close" id="timeClose"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="time-tabs">
+      <button class="time-tab active" data-tp="today">Today</button>
+      <button class="time-tab" data-tp="week">Week</button>
+      <button class="time-tab" data-tp="month">Month</button>
+      <button class="time-tab" data-tp="quarter">Quarter</button>
+      <button class="time-tab" data-tp="year">Year</button>
+      <button class="time-tab" data-tp="life">Life Timeline</button>
+    </div>
+    <!-- TODAY -->
+    <div class="time-content active" data-tp="today">
+      <div class="tc-section-h"><span class="tc-date" id="tcTodayDate"></span><span class="tc-energy" id="tcTodayEnergy">Energy: 6.5/10</span></div>
+      <div class="tc-two-col">
+        <div class="tc-col">
+          <div class="tc-block"><span class="badge-label">SCHEDULE</span><div class="tl-list" id="todaySchedule"></div></div>
+          <div class="tc-block"><span class="badge-label">MISSION</span><div class="mission-items" id="tcMissionItems"></div></div>
+        </div>
+        <div class="tc-col">
+          <div class="tc-block"><span class="badge-label warn">DEADLINES</span><div class="tl-list" id="todayDeadlines"></div></div>
+          <div class="tc-block"><span class="badge-label">MEETINGS & CLASSES</span><div class="tl-list" id="todayMeetings"></div></div>
+          <div class="tc-block"><span class="badge-label accent">FOCUS BLOCKS</span><div class="tl-list" id="todayFocus"></div></div>
+          <div class="tc-block"><span class="badge-label">ROUTINE</span><div class="tl-list" id="todayRoutine"></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- WEEK -->
+    <div class="time-content" data-tp="week">
+      <div class="tc-section-h"><span class="tc-date" id="tcWeekDate">This Week</span></div>
+      <div class="tc-block"><div class="week-grid" id="weekCalendar"></div></div>
+      <div class="tc-two-col">
+        <div class="tc-col">
+          <div class="tc-block"><span class="badge-label">TASKS PLANNED</span><div class="tl-list" id="weekTasks"></div></div>
+          <div class="tc-block"><span class="badge-label">PROJECTS PROGRESS</span><div class="tl-list" id="weekProjects"></div></div>
+        </div>
+        <div class="tc-col">
+          <div class="tc-block week-stats-block"><span class="badge-label">WEEK STATS</span><div class="week-stats-grid" id="weekStats"></div></div>
+          <div class="tc-block"><span class="badge-label warn">IMPORTANT EVENTS</span><div class="tl-list" id="weekEvents"></div></div>
+          <div class="tc-block"><span class="badge-label accent">REVIEW REMINDER</span><div class="tl-list" id="weekReview"></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- MONTH -->
+    <div class="time-content" data-tp="month">
+      <div class="tc-section-h"><span class="tc-date">June 2025</span></div>
+      <div class="tc-two-col">
+        <div class="tc-col">
+          <div class="tc-block"><span class="badge-label">PROJECT DEADLINES</span><div class="tl-list" id="monthDeadlines"></div></div>
+          <div class="tc-block"><span class="badge-label">GOAL MILESTONES</span><div class="tl-list" id="monthMilestones"></div></div>
+          <div class="tc-block"><span class="badge-label">EXAMS & REVIEWS</span><div class="tl-list" id="monthReviews"></div></div>
+        </div>
+        <div class="tc-col">
+          <div class="tc-block"><span class="badge-label">BILLS & PAYMENTS</span><div class="tl-list" id="monthBills"></div></div>
+          <div class="tc-block"><span class="badge-label">BIRTHDAYS</span><div class="tl-list" id="monthBirthdays"></div></div>
+          <div class="tc-block"><span class="badge-label">SPECIAL DATES</span><div class="tl-list" id="monthSpecial"></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- QUARTER -->
+    <div class="time-content" data-tp="quarter">
+      <div class="tc-section-h"><span class="tc-date">Q2 — Q3 2025</span></div>
+      <div class="tc-two-col">
+        <div class="tc-col">
+          <div class="tc-block"><span class="badge-label accent">Q2 GOALS (Apr-Jun)</span><div class="tl-list" id="quarterQ2"></div></div>
+          <div class="tc-block"><span class="badge-label">Q3 GOALS (Jul-Sep)</span><div class="tl-list" id="quarterQ3"></div></div>
+        </div>
+        <div class="tc-col">
+          <div class="tc-block"><span class="badge-label warn">QUARTERLY REVIEWS</span><div class="tl-list" id="quarterReviews"></div></div>
+          <div class="tc-block"><span class="badge-label">FINANCE</span><div class="tl-list" id="quarterFinance"></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- YEAR -->
+    <div class="time-content" data-tp="year">
+      <div class="tc-section-h"><span class="tc-date">2025 — Major Goals</span></div>
+      <div class="tc-two-col">
+        <div class="tc-col">
+          <div class="tc-block"><span class="badge-label">MAJOR GOALS</span><div class="tl-list" id="yearGoals"></div></div>
+          <div class="tc-block"><span class="badge-label">SEMESTER TIMELINE</span><div class="tl-list" id="yearSemester"></div></div>
+          <div class="tc-block"><span class="badge-label">BUSINESS MILESTONES</span><div class="tl-list" id="yearBusiness"></div></div>
+        </div>
+        <div class="tc-col">
+          <div class="tc-block"><span class="badge-label">TRIPS & EVENTS</span><div class="tl-list" id="yearEvents"></div></div>
+          <div class="tc-block"><span class="badge-label">TARGET DATES</span><div class="tl-list" id="yearTargets"></div></div>
+          <div class="tc-block"><span class="badge-label accent">LIFE EVENTS</span><div class="tl-list" id="yearLife"></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- LIFE TIMELINE -->
+    <div class="time-content" data-tp="life">
+      <div class="tc-section-h"><span class="tc-date">Life Timeline — Future Events</span></div>
+      <div class="life-timeline" id="lifeTimeline"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MIND MAPS ===== -->
+<section class="section" id="section-mindmaps">
+  <!-- LIBRARY VIEW -->
+  <div id="mmLibraryView" class="mm-lib">
+    <!-- Sidebar -->
+    <div class="mm-lib-sidebar" id="mmLibSidebar">
+      <div class="mm-sb-header">
+        <div class="mm-sb-logo">
+          <div class="mm-sb-logo-icon"><i class="fas fa-diagram-project"></i></div>
+          <span>Mind Maps</span>
+        </div>
+        <button class="btn-p mm-sb-create" id="mmAddBtn"><i class="fas fa-plus"></i> New Map</button>
+      </div>
+
+      <div class="mm-sb-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="mmSearch" placeholder="Search maps, nodes, tags...">
+      </div>
+
+      <div class="mm-sb-section">
+        <div class="mm-sb-section-h"><i class="fas fa-clock-rotate"></i> Recent</div>
+        <div class="mm-sb-recent" id="mmSbRecent"></div>
+      </div>
+
+      <div class="mm-sb-section">
+        <div class="mm-sb-section-h"><i class="fas fa-star"></i> Favorites</div>
+        <div class="mm-sb-favs" id="mmSbFavs"></div>
+      </div>
+
+      <div class="mm-sb-section mm-sb-templates-section">
+        <div class="mm-sb-section-h"><i class="fas fa-layer-group"></i> Templates</div>
+        <div class="mm-sb-templates" id="mmSbTemplates"></div>
+      </div>
+
+      <div class="mm-sb-footer">
+        <div class="mm-sb-stats" id="mmSbStats">
+          <div class="mm-sb-stat"><span class="mm-sb-stat-val" id="mmSbStatMaps">0</span><span class="mm-sb-stat-lbl">maps</span></div>
+          <div class="mm-sb-stat"><span class="mm-sb-stat-val" id="mmSbStatNodes">0</span><span class="mm-sb-stat-lbl">nodes</span></div>
+          <div class="mm-sb-stat"><span class="mm-sb-stat-val" id="mmSbStatEdges">0</span><span class="mm-sb-stat-lbl">conns</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resize Handle -->
+    <div class="mm-sb-resize" id="mmSbResize"></div>
+
+    <!-- Main Content -->
+    <div class="mm-lib-main">
+      <!-- Header -->
+      <div class="mm-lib-top">
+        <h1 class="mm-lib-title">Your Mind Maps</h1>
+        <div class="mm-lib-top-actions">
+          <button class="btn-ghost-sm" id="mmGlobalBtn"><i class="fas fa-globe"></i> Knowledge Graph</button>
+          <button class="btn-ghost-sm" id="mmAnalyticsBtn"><i class="fas fa-chart-simple"></i> Analytics</button>
+        </div>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div class="mm-categories" id="mmCategories">
+        <button class="mm-cat active" data-cat="all"><span>All</span></button>
+        <button class="mm-cat" data-cat="learning"><i class="fas fa-book"></i><span>Learning</span><small id="catCnt-learning">0</small></button>
+        <button class="mm-cat" data-cat="business"><i class="fas fa-briefcase"></i><span>Business</span><small id="catCnt-business">0</small></button>
+        <button class="mm-cat" data-cat="finance"><i class="fas fa-coins"></i><span>Finance</span><small id="catCnt-finance">0</small></button>
+        <button class="mm-cat" data-cat="health"><i class="fas fa-heart"></i><span>Health</span><small id="catCnt-health">0</small></button>
+        <button class="mm-cat" data-cat="personal"><i class="fas fa-user"></i><span>Personal</span><small id="catCnt-personal">0</small></button>
+        <button class="mm-cat" data-cat="projects"><i class="fas fa-diagram-project"></i><span>Projects</span><small id="catCnt-projects">0</small></button>
+        <button class="mm-cat" data-cat="systems"><i class="fas fa-gears"></i><span>Systems</span><small id="catCnt-systems">0</small></button>
+        <button class="mm-cat" data-cat="psychology"><i class="fas fa-brain"></i><span>Psychology</span><small id="catCnt-psychology">0</small></button>
+        <button class="mm-cat" data-cat="marketing"><i class="fas fa-chart-line"></i><span>Marketing</span><small id="catCnt-marketing">0</small></button>
+        <button class="mm-cat" data-cat="datascience"><i class="fas fa-database"></i><span>Data Science</span><small id="catCnt-datascience">0</small></button>
+        <button class="mm-cat" data-cat="iit"><i class="fas fa-graduation-cap"></i><span>IIT Studies</span><small id="catCnt-iit">0</small></button>
+        <button class="mm-cat" data-cat="rainbowz"><i class="fas fa-palette"></i><span>Rainbowz</span><small id="catCnt-rainbowz">0</small></button>
+      </div>
+
+      <!-- Grid -->
+      <div class="mm-grid" id="mmGrid"></div>
+
+      <!-- Empty State -->
+      <div class="mm-empty hidden" id="mmEmpty">
+        <div class="mm-empty-glow"></div>
+        <div class="mm-empty-brain">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="120" cy="100" r="40" stroke="var(--a)" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.6"/>
+            <circle cx="70" cy="180" r="28" stroke="var(--green)" stroke-width="2" stroke-dasharray="5 5" opacity="0.5"/>
+            <circle cx="170" cy="180" r="28" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 5" opacity="0.5"/>
+            <circle cx="30" cy="60" r="18" stroke="var(--purple)" stroke-width="2" stroke-dasharray="4 4" opacity="0.4"/>
+            <circle cx="210" cy="60" r="18" stroke="#00bcd4" stroke-width="2" stroke-dasharray="4 4" opacity="0.4"/>
+            <line x1="100" y1="135" x2="78" y2="158" stroke="var(--a)" stroke-width="2" opacity="0.5" stroke-dasharray="4 3"/>
+            <line x1="140" y1="135" x2="162" y2="158" stroke="var(--a)" stroke-width="2" opacity="0.5" stroke-dasharray="4 3"/>
+            <line x1="120" y1="140" x2="120" y2="165" stroke="var(--a)" stroke-width="2" opacity="0.4"/>
+            <line x1="88" y1="75" x2="48" y2="62" stroke="var(--purple)" stroke-width="1.5" opacity="0.4" stroke-dasharray="3 3"/>
+            <line x1="152" y1="75" x2="192" y2="62" stroke="#00bcd4" stroke-width="1.5" opacity="0.4" stroke-dasharray="3 3"/>
+            <circle cx="120" cy="100" r="6" fill="var(--a)" opacity="0.3"/>
+            <circle cx="70" cy="180" r="4" fill="var(--green)" opacity="0.3"/>
+            <circle cx="170" cy="180" r="4" fill="var(--amber)" opacity="0.3"/>
+          </svg>
+        </div>
+        <h3>Start Building Your Second Brain</h3>
+        <p>Create your first mind map to organize ideas, projects, learning, and goals.</p>
+        <div class="mm-empty-actions">
+          <button class="btn-p" id="mmEmptyAddBtn"><i class="fas fa-plus"></i> Create New Map</button>
+          <button class="mm-btn-ghost" id="mmEmptyTemplateBtn"><i class="fas fa-layer-group"></i> Use Template</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANVAS VIEW -->
+  <div id="mmCanvasView" class="hidden">
+    <!-- Toolbar -->
+    <div class="mm-canvas-toolbar">
+      <div class="mm-tb-group mm-tb-left">
+        <button class="mm-tb-btn" id="mmBackBtn" title="Back to Library"><i class="fas fa-arrow-left"></i></button>
+        <span class="mm-canvas-title" id="mmCanvasTitle">Untitled</span>
+        <span class="mm-tb-sep"></span>
+        <button class="mm-tb-btn" id="mmUndoBtn" title="Undo (Ctrl+Z)"><i class="fas fa-undo"></i></button>
+        <button class="mm-tb-btn" id="mmRedoBtn" title="Redo (Ctrl+Shift+Z)"><i class="fas fa-redo"></i></button>
+      </div>
+      <div class="mm-tb-group mm-tb-center">
+        <div class="mm-view-tabs" id="mmViewTabs">
+          <button class="mm-view-tab active" data-view="mindmap" title="Mind Map"><i class="fas fa-circle-nodes"></i></button>
+          <button class="mm-view-tab" data-view="tree" title="Tree View"><i class="fas fa-sitemap"></i></button>
+          <button class="mm-view-tab" data-view="graph" title="Knowledge Graph"><i class="fas fa-network-wired"></i></button>
+          <button class="mm-view-tab" data-view="flowchart" title="Flowchart"><i class="fas fa-diagram-project"></i></button>
+          <button class="mm-view-tab" data-view="timeline" title="Timeline"><i class="fas fa-timeline"></i></button>
+          <button class="mm-view-tab" data-view="org" title="Organizational"><i class="fas fa-people-group"></i></button>
+        </div>
+        <span class="mm-tb-sep"></span>
+        <button class="mm-tb-btn" id="mmZoomIn" title="Zoom In"><i class="fas fa-plus"></i></button>
+        <span class="mm-tb-zoom" id="mmZoomLabel">100%</span>
+        <button class="mm-tb-btn" id="mmZoomOut" title="Zoom Out"><i class="fas fa-minus"></i></button>
+        <button class="mm-tb-btn" id="mmZoomFit" title="Fit to Screen"><i class="fas fa-expand"></i></button>
+      </div>
+      <div class="mm-tb-group mm-tb-right">
+        <button class="mm-tb-btn" id="mmFullscreenBtn" title="Full Screen (F)"><i class="fas fa-expand"></i></button>
+        <button class="mm-tb-btn" id="mmAiPanelBtn" title="AI Assistant"><i class="fas fa-sparkles"></i></button>
+        <span class="mm-tb-sep"></span>
+        <button class="mm-tb-btn" id="mmMapPropertiesBtn" title="Map Properties"><i class="fas fa-sliders"></i></button>
+        <button class="mm-tb-btn" id="mmAutoSave" title="Auto-saved"><i class="fas fa-cloud"></i></button>
+      </div>
+    </div>
+
+    <div class="mm-canvas-layout">
+      <!-- Left Canvas Sidebar -->
+      <div class="mm-cv-sidebar" id="mmCvSidebar">
+        <div class="mm-cvs-section">
+          <div class="mm-cvs-section-h"><i class="fas fa-search"></i> Find Nodes</div>
+          <div class="mm-cvs-search"><input type="text" id="mmCvSearch" placeholder="Search nodes..."></div>
+        </div>
+        <div class="mm-cvs-section">
+          <div class="mm-cvs-section-h"><i class="fas fa-list"></i> Node List</div>
+          <div class="mm-cvs-nodelist" id="mmCvNodeList"></div>
+        </div>
+      </div>
+
+      <!-- Canvas Container -->
+      <div class="mm-canvas-container" id="mmCanvasContainer">
+        <div class="mm-node-palette" id="mmNodePalette">
+          <button class="mm-palette-btn" data-type="concept" title="Concept"><i class="fas fa-lightbulb" style="color:#8ab4f8"></i></button>
+          <button class="mm-palette-btn" data-type="task" title="Task"><i class="fas fa-check-circle" style="color:#34c759"></i></button>
+          <button class="mm-palette-btn" data-type="goal" title="Goal"><i class="fas fa-bullseye" style="color:#ff9500"></i></button>
+          <button class="mm-palette-btn" data-type="project" title="Project"><i class="fas fa-square" style="color:#af52de"></i></button>
+          <button class="mm-palette-btn" data-type="note" title="Note"><i class="fas fa-file-lines" style="color:#00bcd4"></i></button>
+          <button class="mm-palette-btn" data-type="decision" title="Decision"><i class="fas fa-gavel" style="color:#ff5252"></i></button>
+          <button class="mm-palette-btn" data-type="resource" title="Resource"><i class="fas fa-book" style="color:#9aa0a6"></i></button>
+          <button class="mm-palette-btn" data-type="person" title="Person"><i class="fas fa-user" style="color:#ff80ab"></i></button>
+        </div>
+
+        <!-- Canvas Background -->
+        <div class="mm-canvas-bg" id="mmCanvasBg">
+          <div class="mm-grid-bg"></div>
+          <svg class="mm-edges-svg" id="mmEdgesSvg"></svg>
+          <div class="mm-canvas-workspace" id="mmCanvasWorkspace"></div>
+        </div>
+
+        <!-- Onboarding overlay (no nodes) -->
+        <div class="mm-canvas-onboarding hidden" id="mmCanvasOnboarding">
+          <div class="mm-cv-ob-content">
+            <div class="mm-cv-ob-illustration">
+              <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="70" r="24" stroke="var(--a)" stroke-width="2" stroke-dasharray="5 5" opacity="0.7">
+                  <animate attributeName="r" values="24;28;24" dur="3s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="60" cy="140" r="18" stroke="var(--green)" stroke-width="2" stroke-dasharray="4 4" opacity="0.6">
+                  <animate attributeName="r" values="18;22;18" dur="3.5s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="140" cy="140" r="18" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4 4" opacity="0.6">
+                  <animate attributeName="r" values="18;22;18" dur="4s" repeatCount="indefinite"/>
+                </circle>
+                <line x1="85" y1="92" x2="68" y2="124" stroke="var(--a)" stroke-width="1.5" opacity="0.5" stroke-dasharray="4 3">
+                  <animate attributeName="opacity" values="0.5;0.8;0.5" dur="2s" repeatCount="indefinite"/>
+                </line>
+                <line x1="115" y1="92" x2="132" y2="124" stroke="var(--a)" stroke-width="1.5" opacity="0.5" stroke-dasharray="4 3">
+                  <animate attributeName="opacity" values="0.5;0.8;0.5" dur="2.5s" repeatCount="indefinite"/>
+                </line>
+              </svg>
+            </div>
+            <h2 class="mm-cv-ob-title">What's on your mind?</h2>
+            <p class="mm-cv-ob-desc">Capture ideas, connect thoughts, and build knowledge visually.</p>
+            <div class="mm-cv-ob-actions">
+              <button class="btn-p" id="mmObAddNode"><i class="fas fa-plus"></i> Create First Node</button>
+              <button class="mm-btn-ghost" id="mmObTemplate"><i class="fas fa-layer-group"></i> Choose Template</button>
+            </div>
+            <div class="mm-cv-ob-shortcuts">
+              <span><kbd>Tab</kbd> New Node</span>
+              <span><kbd>Enter</kbd> Child Node</span>
+              <span><kbd>Delete</kbd> Remove Node</span>
+              <span><kbd>Ctrl+Z</kbd> Undo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mm-minimap" id="mmMinimap"><canvas id="mmMinimapCanvas" width="150" height="100"></canvas></div>
+        <div class="mm-zoom-controls">
+          <button class="btn-ghost-sm" id="mmZoomIn2" title="Zoom In"><i class="fas fa-plus"></i></button>
+          <span id="mmZoomLabel2">100%</span>
+          <button class="btn-ghost-sm" id="mmZoomOut2" title="Zoom Out"><i class="fas fa-minus"></i></button>
+          <button class="btn-ghost-sm" id="mmZoomFit2" title="Fit to Screen"><i class="fas fa-expand"></i></button>
+        </div>
+        <!-- Context Panel -->
+        <div class="mm-context-panel" id="mmContextPanel">
+          <div class="mm-cp-header">
+            <div class="mm-cp-header-left">
+              <div class="mm-cp-type-icon" id="mmCpIcon"><i class="fas fa-lightbulb"></i></div>
+              <span class="mm-cp-title" id="mmCpTitle">Node Title</span>
+            </div>
+            <button class="mm-cp-close" id="mmCpClose"><i class="fas fa-xmark"></i></button>
+          </div>
+          <div class="mm-cp-body" id="mmCpBody">
+            <div class="mm-cp-section">
+              <span class="mm-cp-section-label">Description</span>
+              <p class="mm-cp-desc" id="mmCpDesc">No additional details.</p>
+            </div>
+            <div class="mm-cp-section">
+              <span class="mm-cp-section-label">Statistics</span>
+              <div class="mm-cp-stats">
+                <div class="mm-cp-stat"><span class="mm-cp-stat-val" id="mmCpConnections">0</span><span class="mm-cp-stat-lbl">Connections</span></div>
+                <div class="mm-cp-stat"><span class="mm-cp-stat-val" id="mmCpChildren">0</span><span class="mm-cp-stat-lbl">Children</span></div>
+              </div>
+            </div>
+            <div class="mm-cp-section">
+              <span class="mm-cp-section-label">Related Nodes</span>
+              <div class="mm-cp-related" id="mmCpRelated"></div>
+            </div>
+            <div class="mm-cp-section">
+              <span class="mm-cp-section-label">AI Suggestion</span>
+              <div class="mm-cp-ai-suggestion" id="mmCpAi">Select a node to see AI suggestions for expanding your knowledge.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mm-ai-sidebar hidden" id="mmAiSidebar">
+        <div class="mm-ai-header">
+          <span><i class="fas fa-sparkles" style="color:var(--a)"></i> AI Assistant</span>
+          <button class="btn-ghost-sm" id="mmAiClose"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div class="mm-ai-body" id="mmAiBody">
+          <div class="mm-ai-greeting">Hi Gitansh! I can help you build and improve your mind maps.</div>
+          <div class="mm-ai-actions">
+            <button class="mm-ai-action" data-ai="generate">Generate from Text</button>
+            <button class="mm-ai-action" data-ai="expand">Expand Current Node</button>
+            <button class="mm-ai-action" data-ai="explain">Explain This Node</button>
+            <button class="mm-ai-action" data-ai="suggest">Suggest Connections</button>
+            <button class="mm-ai-action" data-ai="summarize">Summarize Branch</button>
+            <button class="mm-ai-action" data-ai="gap">Find Knowledge Gaps</button>
+            <button class="mm-ai-action" data-ai="merge">Merge Duplicates</button>
+            <button class="mm-ai-action" data-ai="order">Suggest Learning Order</button>
+          </div>
+          <div class="mm-ai-response hidden" id="mmAiResponse"></div>
+        </div>
+        <div class="mm-ai-input-area">
+          <input type="text" id="mmAiInput" placeholder="Ask AI to help with your mind map...">
+          <button id="mmAiSend"><i class="fas fa-arrow-up"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL KNOWLEDGE GRAPH VIEW -->
+  <div id="mmGlobalView" class="hidden">
+    <div class="section-h">
+      <h1>Global Knowledge Graph</h1>
+      <div class="section-h-right">
+        <button class="btn-ghost-sm" id="mmGlobalBack"><i class="fas fa-arrow-left"></i> Back</button>
+      </div>
+    </div>
+    <p class="mm-global-sub">Every note, task, goal, project, person, SOP, decision, and resource — connected in one master graph.</p>
+    <div class="mm-global-canvas" id="mmGlobalCanvas">
+      <svg class="mm-global-svg" id="mmGlobalSvg"></svg>
+    </div>
+    <div class="mm-global-legend" id="mmGlobalLegend"></div>
+  </div>
+
+  <!-- ANALYTICS VIEW -->
+  <div id="mmAnalyticsView" class="hidden">
+    <div class="section-h">
+      <h1>Mind Map Analytics</h1>
+      <div class="section-h-right">
+        <button class="btn-ghost-sm" id="mmAnalyticsBack"><i class="fas fa-arrow-left"></i> Back</button>
+      </div>
+    </div>
+    <div class="mm-analytics-grid" id="mmAnalyticsGrid">
+      <div class="card mm-stat"><span class="mm-stat-val" id="mmStatMaps">0</span><span class="mm-stat-lbl">Total Maps</span></div>
+      <div class="card mm-stat"><span class="mm-stat-val" id="mmStatNodes">0</span><span class="mm-stat-lbl">Total Nodes</span></div>
+      <div class="card mm-stat"><span class="mm-stat-val" id="mmStatEdges">0</span><span class="mm-stat-lbl">Total Connections</span></div>
+      <div class="card mm-stat"><span class="mm-stat-val" id="mmStatAvg">0</span><span class="mm-stat-lbl">Avg Nodes/Map</span></div>
+      <div class="card mm-stat"><span class="mm-stat-val" id="mmStatMost">—</span><span class="mm-stat-lbl">Most Connected</span></div>
+      <div class="card mm-stat"><span class="mm-stat-val" id="mmStatGaps">0</span><span class="mm-stat-lbl">Knowledge Gaps</span></div>
+    </div>
+    <div class="mm-analytics-charts">
+      <div class="card"><div class="card-h"><span class="badge-label">MAPS BY CATEGORY</span></div><div class="mm-chart-bars" id="mmChartCategory"></div></div>
+      <div class="card"><div class="card-h"><span class="badge-label">NODE TYPES</span></div><div class="mm-chart-bars" id="mmChartNodes"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOCUMENTATION BRAIN ===== -->
+<section class="section" id="section-docbrain">
+  <div class="db-hero">
+    <div class="db-hero-content">
+      <h1 class="db-hero-title">Documentation Brain</h1>
+      <p class="db-hero-desc">Auto-generated documentation that makes every feature, database, screen, and flow crystal clear.</p>
+      <div class="db-hero-actions">
+        <button class="btn-p" id="dbGenerateBtn"><i class="fas fa-sync"></i> Regenerate</button>
+        <button class="btn-ghost-sm" id="dbExportBtn"><i class="fas fa-download"></i> Export</button>
+        <span class="db-last-gen" id="dbLastGen"></span>
+      </div>
+    </div>
+    <div class="db-hero-stats">
+      <div class="db-hs-item"><span class="db-hs-num" id="dbHsModules">0</span><span class="db-hs-lbl">Modules</span></div>
+      <div class="db-hs-item"><span class="db-hs-num" id="dbHsFeatures">0</span><span class="db-hs-lbl">Features</span></div>
+      <div class="db-hs-item"><span class="db-hs-num" id="dbHsFields">0</span><span class="db-hs-lbl">Data Fields</span></div>
+      <div class="db-hs-item"><span class="db-hs-num" id="dbHsRelations">0</span><span class="db-hs-lbl">Relationships</span></div>
+    </div>
+  </div>
+
+  <div class="db-view-tabs">
+    <button class="db-view-tab active" data-view="child"><i class="fas fa-child"></i> Child</button>
+    <button class="db-view-tab" data-view="business"><i class="fas fa-briefcase"></i> Business</button>
+    <button class="db-view-tab" data-view="developer"><i class="fas fa-code"></i> Developer</button>
+    <button class="db-view-tab" data-view="architect"><i class="fas fa-sitemap"></i> Architect</button>
+  </div>
+
+  <div class="db-search-bar">
+    <i class="fas fa-search"></i>
+    <input type="text" id="dbSearch" placeholder="Search documentation across all modules...">
+    <div class="db-search-filters" id="dbSearchFilters">
+      <button class="db-filter active" data-filter="all">All</button>
+      <button class="db-filter" data-filter="features">Features</button>
+      <button class="db-filter" data-filter="data">Data</button>
+      <button class="db-filter" data-filter="fields">Fields</button>
+      <button class="db-filter" data-filter="relations">Relations</button>
+      <button class="db-filter" data-filter="screens">Screens</button>
+      <button class="db-filter" data-filter="automations">Automations</button>
+      <button class="db-filter" data-filter="ai">AI</button>
+    </div>
+    <div class="db-search-results hidden" id="dbSearchResults"></div>
+  </div>
+
+  <div class="db-grid" id="dbGrid">
+    <div class="db-card db-card-full">
+      <div class="db-card-h"><span class="db-card-title"><i class="fas fa-info-circle"></i> System Overview</span></div>
+      <div class="db-card-body" id="dbOverviewBody">
+        <div class="db-loading">Generating documentation...</div>
+      </div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-h"><span class="db-card-title"><i class="fas fa-puzzle-piece"></i> Features</span><span class="db-card-count" id="dbFeaturesCount">0</span></div>
+      <div class="db-card-body" id="dbFeaturesBody"></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-h"><span class="db-card-title"><i class="fas fa-database"></i> Data Explorer</span><span class="db-card-count" id="dbDataCount">0</span></div>
+      <div class="db-card-body" id="dbDataBody"></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-h"><span class="db-card-title"><i class="fas fa-project-diagram"></i> Module Relationships</span></div>
+      <div class="db-card-body" id="dbRelationshipsBody"></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-h"><span class="db-card-title"><i class="fas fa-table"></i> Field Documentation</span><span class="db-card-count" id="dbFieldsCount">0</span></div>
+      <div class="db-card-body" id="dbFieldsBody"></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-h"><span class="db-card-title"><i class="fas fa-mobile-screen"></i> Screens / UI</span><span class="db-card-count" id="dbScreensCount">0</span></div>
+      <div class="db-card-body" id="dbScreensBody"></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-h"><span class="db-card-title"><i class="fas fa-robot"></i> AI Capabilities</span></div>
+      <div class="db-card-body" id="dbAIBody"></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-h"><span class="db-card-title"><i class="fas fa-clock-rotate-left"></i> Change History</span></div>
+      <div class="db-card-body" id="dbChangesBody"></div>
+    </div>
+
+    <div class="db-card">
+      <div class="db-card-h"><span class="db-card-title"><i class="fas fa-code-branch"></i> Reverse Engineering</span></div>
+      <div class="db-card-body" id="dbReverseBody"></div>
+    </div>
+  </div>
+
+  <div class="db-detail-panel hidden" id="dbDetailPanel">
+    <div class="inbox-modal" style="max-width:640px;width:90%;max-height:80vh">
+      <div class="db-detail-h">
+        <button class="btn-ghost-sm" id="dbDetailBack"><i class="fas fa-arrow-left"></i> Back</button>
+        <h2 id="dbDetailTitle"></h2>
+      </div>
+      <div class="db-detail-body" id="dbDetailBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- NODE EDITOR OVERLAY -->
+<div class="inbox-overlay hidden" id="mmNodeEditor">
+  <div class="inbox-modal" style="max-width:420px">
+    <div class="inbox-h"><span id="mmNodeEditorTitle">Edit Node</span><button class="inbox-close" id="mmNodeEditorClose"><i class="fas fa-xmark"></i></button></div>
+    <div class="mm-form-body">
+      <label class="mm-field"><span>Label</span><input type="text" id="mmNodeLabel" placeholder="Node label..."></label>
+      <label class="mm-field"><span>Type</span><select id="mmNodeType">
+        <option value="concept">Concept</option><option value="task">Task</option><option value="goal">Goal</option>
+        <option value="project">Project</option><option value="note">Note</option><option value="decision">Decision</option>
+        <option value="resource">Resource</option><option value="person">Person</option>
+      </select></label>
+      <label class="mm-field"><span>Content</span><textarea id="mmNodeContent" rows="3" placeholder="Additional details..."></textarea></label>
+      <div class="mm-form-actions">
+        <button class="btn-p-sm" id="mmNodeSave"><i class="fas fa-check"></i> Save</button>
+        <button class="btn-ghost-sm" id="mmNodeDelete"><i class="fas fa-trash"></i> Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAP PROPERTIES OVERLAY -->
+<div class="inbox-overlay hidden" id="mmMapEditor">
+  <div class="inbox-modal" style="max-width:420px">
+    <div class="inbox-h"><span id="mmMapEditorTitle">Map Properties</span><button class="inbox-close" id="mmMapEditorClose"><i class="fas fa-xmark"></i></button></div>
+    <div class="mm-form-body">
+      <label class="mm-field"><span>Title</span><input type="text" id="mmMapTitle" placeholder="Mind map title..."></label>
+      <label class="mm-field"><span>Description</span><textarea id="mmMapDesc" rows="2" placeholder="Describe this mind map..."></textarea></label>
+      <label class="mm-field"><span>Category</span><select id="mmMapCategory">
+        <option value="learning">Learning</option><option value="business">Business</option><option value="finance">Finance</option>
+        <option value="health">Health</option><option value="personal">Personal Growth</option><option value="projects">Projects</option>
+        <option value="systems">Systems</option><option value="psychology">Psychology</option><option value="marketing">Marketing</option>
+        <option value="datascience">Data Science</option><option value="iit">IIT Studies</option><option value="rainbowz">Rainbowz</option>
+      </select></label>
+      <label class="mm-field"><span>Tags (comma separated)</span><input type="text" id="mmMapTags" placeholder="AI, ML, Deep Learning"></label>
+      <label class="mm-field"><span>Visibility</span><select id="mmMapVisibility">
+        <option value="private">Private</option><option value="shared">Shared</option><option value="public">Public</option>
+      </select></label>
+      <label class="mm-field"><span>Status</span><select id="mmMapStatus">
+        <option value="active">Active</option><option value="draft">Draft</option><option value="archived">Archived</option>
+      </select></label>
+      <div class="mm-field"><label class="mm-toggle"><input type="checkbox" id="mmMapFavorite"><span class="mm-toggle-slider"></span><span>Favorite</span></label></div>
+      <div class="mm-form-actions">
+        <button class="btn-p-sm" id="mmMapSave"><i class="fas fa-check"></i> Save</button>
+        <button class="btn-ghost-sm" id="mmMapDelete"><i class="fas fa-trash"></i> Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOCUS MODE OVERLAY -->
+<div class="focus-overlay hidden" id="focusOverlay">
+  <div class="focus-modal">
+    <button class="focus-x" id="focusX"><i class="fas fa-xmark"></i></button>
+    <div class="focus-body">
+      <span class="f-badge">FOCUS MODE</span>
+      <h2 class="f-title" id="fTitle">Finish DSA Assignment</h2>
+      <div class="f-timer-select"><button class="ft-opt" data-m="25">25m</button><button class="ft-opt active" data-m="45">45m</button><button class="ft-opt" data-m="90">90m</button></div>
+      <div class="f-timer" id="fTimer">45:00</div>
+      <div class="f-controls">
+        <button class="f-play" id="fPlay"><i class="fas fa-play"></i> Start</button>
+        <button class="f-end" id="fEnd"><i class="fas fa-stop"></i> End</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAILY REVIEW OVERLAY -->
+<div class="inbox-overlay hidden" id="dailyOverlay">
+  <div class="inbox-modal review-modal">
+    <div class="inbox-h"><span><i class="fas fa-clock"></i> Daily Review</span><button class="inbox-close" id="dailyClose"><i class="fas fa-xmark"></i></button></div>
+    <p class="review-sub" id="dailyDate"></p>
+    <div class="review-grid">
+      <div class="rv-block"><h3><i class="fas fa-check-circle" style="color:#34c759"></i> Completed</h3><p>\u2022 IIT Assignment<br>\u2022 Gym workout<br>\u2022 Reviewed expenses<br>\u2022 Called 2 leads</p></div>
+      <div class="rv-block"><h3><i class="fas fa-trophy" style="color:#ff9500"></i> Wins</h3><p>\u2022 2hr deep work session<br>\u2022 Said no to low-priority<br>\u2022 Stayed within food budget</p></div>
+      <div class="rv-block"><h3><i class="fas fa-exclamation-triangle" style="color:#ff3b30"></i> Problems</h3><p>\u2022 Wasted 1hr on social<br>\u2022 Skipped meditation<br>\u2022 Hosting still blocked</p></div>
+      <div class="rv-block"><h3><i class="fas fa-lightbulb" style="color:#3366ff"></i> Lessons</h3><p>\u2022 90min blocks work best<br>\u2022 Check email twice/day<br>\u2022 Energy peaks before 11AM</p></div>
+    </div>
+    <div class="rv-tomorrow"><h3>Tomorrow's Focus</h3><p>1. Fix website hosting<br>2. Design purchase module<br>3. Study DSA Trees</p></div>
+    <button class="btn-p" style="width:100%;justify-content:center;margin-top:20px" id="dailyCloseBtn">Close Review</button>
+  </div>
+</div>
+
+<!-- WEEKLY REVIEW OVERLAY -->
+<div class="inbox-overlay hidden" id="weeklyOverlay">
+  <div class="inbox-modal review-modal">
+    <div class="inbox-h"><span><i class="fas fa-calendar-week"></i> Weekly Review</span><button class="inbox-close" id="weeklyClose"><i class="fas fa-xmark"></i></button></div>
+    <p class="review-sub">Jun 5 — Jun 11, 2025</p>
+    <div class="weekly-stats"><div class="ws"><span class="ws-v">18</span><span>Tasks Done</span></div><div class="ws"><span class="ws-v">4</span><span>Projects</span></div><div class="ws"><span class="ws-v">₹1,08K</span><span>Spent</span></div><div class="ws"><span class="ws-v">74</span><span>Health</span></div><div class="ws"><span class="ws-v">12</span><span>Focus Hrs</span></div><div class="ws"><span class="ws-v">8.2</span><span>Energy</span></div></div>
+    <div class="rv-block"><h3><i class="fas fa-lightbulb" style="color:#3366ff"></i> Lessons</h3><p>\u2022 Wednesdays are highest output<br>\u2022 Batch calls Tue/Thu<br>\u2022 Meal prep saves ₹2K/week</p></div>
+    <div class="rv-tomorrow"><h3>Next Week</h3><p>1. Finish Inventory DB schema<br>2. Close 2 parent leads<br>3. Complete DSA Trees</p></div>
+    <button class="btn-p" style="width:100%;justify-content:center;margin-top:20px" id="weeklyCloseBtn">Close</button>
+  </div>
+</div>
+
+<!-- COMMAND PALETTE -->
+<div class="cmd-overlay hidden" id="cmdOverlay">
+  <div class="cmd-modal">
+    <div class="cmd-input-area">
+      <i class="fas fa-search cmd-prefix"></i>
+      <input type="text" class="cmd-input" id="cmdInput" placeholder="Search tasks, projects, notes..." autocomplete="off">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="cmd-results" id="cmdResults"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
